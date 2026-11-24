@@ -7,7 +7,7 @@ var flash_tween: Tween
 var current_weapon: Equipment
 var current_suit: Equipment
 var min_ammo:=1.0
-var depletion_rate:=7.0
+var depletion_rate:=5.0
 var max_hp
 var maxSuitHP
 var startingSuitHP

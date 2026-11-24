@@ -9,7 +9,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_6vkjr"]
 line_spacing = 0.0
 font = ExtResource("3_ubo25")
-font_size = 12
+font_size = 11
 outline_size = 5
 outline_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 
@@ -17,7 +17,7 @@ outline_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
 size = Vector2(35, 35)
 
 [node name="Item" type="Node2D" unique_id=1644609114]
-position = Vector2(1, 31)
+position = Vector2(0, 15)
 script = ExtResource("1_ubo25")
 item = ExtResource("2_11uyr")
 

@@ -29,7 +29,7 @@ var base_section=preload("res://assets/maps/Sections/Level0_0.tscn")
 var enemy_difficulty:= 1
 var first_player_starting_point
 var current_level
-var max_enemy_amount:= max_lvl*3
+var max_enemy_amount:= 10
 var portal_points = []
 var level_treshold = 3
 
@@ -89,7 +89,7 @@ func create_map():
 		spawn_points.append(instance)
 
 func several_enemies_level():
-	if (GLOBAL.current_level)%(level_treshold) == 0:
+	if GLOBAL.current_level!=0 and (GLOBAL.current_level)%(level_treshold) == 0:
 		return true
 	else:
 		return false

@@ -20,16 +20,28 @@ func description(item_name:String, desc:String):
 
 func stat_shwocase(equipment:Stat_Boost):
 		var desc=""
-		if equipment.bullet_speed_boost!=0:
-			desc+="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
-		if equipment.stamina_boost!=0:
-			desc+="Ammo " + ifplus(equipment.stamina_boost) + ". "
-		if equipment.bullet_power_boost!=0:
-			desc+="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
-		if equipment.bullet_reach_boost!=0:
-			desc+="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "
-		if equipment.defense_boost!=0:
-			desc+="Defense  " + ifplus(equipment.defense_boost) + ". "
+		if get_tree().current_scene.scene_file_path == "res://scenes/worlds/mon_poc_world.tscn":
+			if equipment.bullet_speed_boost!=0:
+				desc+="SPD " + ifplus(equipment.bullet_speed_boost) + ". "
+			if equipment.stamina_boost!=0:
+				desc+="AMO " + ifplus(equipment.stamina_boost) + ". "
+			if equipment.bullet_power_boost!=0:
+				desc+="PRC " + ifplus(equipment.bullet_power_boost) + ". "
+			if equipment.bullet_reach_boost!=0:
+				desc+="RCH " + ifplus(equipment.bullet_reach_boost) + ". "
+			if equipment.defense_boost!=0:
+				desc+="DEF  " + ifplus(equipment.defense_boost) + ". "
+		else:
+			if equipment.bullet_speed_boost!=0:
+				desc+="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
+			if equipment.stamina_boost!=0:
+				desc+="Ammo " + ifplus(equipment.stamina_boost) + ". "
+			if equipment.bullet_power_boost!=0:
+				desc+="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
+			if equipment.bullet_reach_boost!=0:
+				desc+="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "
+			if equipment.defense_boost!=0:
+				desc+="Defense  " + ifplus(equipment.defense_boost) + ". "
 		if desc == "":
 			return desc
 		else:

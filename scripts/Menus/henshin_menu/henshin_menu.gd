@@ -9,13 +9,16 @@ var located_in
 var deck_size
 var card_item_drop=preload("res://scenes/items/Mon_card_item.tscn")
 var consume: PackedScene = preload("res://scenes/DiedExplosion.tscn")
+var suit_stat_boost=GLOBAL.suit.stat_boost
+var weapon_stat_boost=GLOBAL.weapon.stat_boost
+var unequip:=false
 
 func _ready() -> void:
 	deck_size=GLOBAL.deck.size()
 	ui=get_tree().current_scene.get_node("HenshinMenu/UI")
 	update_deck()
 	refresh_icons()	
-	$Screen.hide()
+	show_details(true)
 	for child in %Panel.get_children():
 		if child is Button:
 			located_in=child.get_child(0).position.y
@@ -37,10 +40,51 @@ func refresh_icons():
 				card.show_ammo()
 
 func check_for_update():
+	var suit=GLOBAL.suit.stat_boost
+	var weapon=GLOBAL.weapon.stat_boost
+	if (suit_stat_boost != suit or weapon_stat_boost!=weapon):
+		if !unequip:
+			show_details(true)
+		suit_stat_boost=suit
+		weapon_stat_boost=weapon
 	if GLOBAL.deck.size()!=deck_size:
 		update_deck()
 		refresh_icons()	
 		deck_size=GLOBAL.deck.size()
+
+func show_details(total:=false):
+	if total:
+		description("OVERALL STATS: ",global_stat_showcase())
+		$Screen.hide()
+		$Screen.set_process(false)
+	else:
+		$Screen.set_process(true)
+		$Screen.show()
+
+func global_stat_showcase():
+		var desc=""
+		var suit=GLOBAL.suit.stat_boost
+		var weapon=GLOBAL.weapon.stat_boost
+		var bullet_speed_boost=weapon.bullet_speed_boost+suit.bullet_speed_boost
+		var stamina_boost=weapon.stamina_boost+suit.stamina_boost
+		var bullet_power_boost=weapon.bullet_power_boost+suit.bullet_power_boost
+		var bullet_reach_boost = weapon.bullet_reach_boost+suit.bullet_reach_boost
+		var defense_boost=weapon.defense_boost+suit.defense_boost
+		if bullet_speed_boost!=0:
+			desc+="SPD " + ifplus(bullet_speed_boost) + ".  "
+		if stamina_boost!=0:
+			desc+="AMO " + ifplus(stamina_boost) + ".  "
+		if bullet_power_boost!=0:
+			desc+="PRC " + ifplus(bullet_power_boost) + ".  "
+		if bullet_reach_boost!=0:
+			desc+="RCH " + ifplus(bullet_reach_boost) + ".  "
+		if defense_boost!=0:
+			desc+="DEF " + ifplus(defense_boost) + ".  "
+		if GLOBAL.suit.equipment_description:
+			desc+="\n"+GLOBAL.suit.equipment_description
+		if GLOBAL.weapon.equipment_description:
+			desc+="\n"+GLOBAL.weapon.equipment_description
+		return desc
 
 func _physics_process(_delta: float):
 	if !get_tree().paused:
@@ -85,9 +129,11 @@ func _play_or_discard(button:Button):
 			if GLOBAL.weapon == equipment:
 				equip_weapon(button,false,false)
 				update_deck()
+				unequip=true
 			elif GLOBAL.suit == equipment:
 				equip_suit(button,false,false)
 				update_deck()
+				unequip=true
 			else:
 				discard(button)
 				
@@ -203,17 +249,20 @@ func ifplus(value:int):
 	else:
 		return str(value)
 
-func description(item_name:String, desc:String,mon_level:int=1):
+func description(item_name:String, desc:String,mon_level:int=0):
 	var max_level=GLOBAL.mon_max_level
 	if item_name=="" && desc=="":
-		$Screen/Label.text=""
-		$Screen/Label2.text=""
+		$Label.text=""
+		$Label2.text=""
+	elif mon_level<=0:
+		$Label.text=item_name
+		$Label2.text=desc
 	else:
 		var level_text=" - Level " + str(mon_level) + "/" + str(max_level)
 		if mon_level>=max_level:
 			level_text= " MAX LEVEL"
-		$Screen/Label.text=item_name + level_text
-		$Screen/Label2.text=desc
+		$Label.text=item_name + level_text
+		$Label2.text=desc
 
 func equip_suit(button,non_global:=true,redo:=true):
 	if current_suit:
@@ -335,7 +384,7 @@ func open_menu():
 	%Panel/Card1.grab_focus()
 	GLOBAL.about_to_henshin=true
 	was_pressed=false
-	$Screen.show()
+	show_details()
 
 func close_menu():
 	BGM.stop_standBy()
@@ -345,7 +394,8 @@ func close_menu():
 	GLOBAL.about_to_henshin=false
 	was_pressed=true
 	PLAYSFX.MenuSelect()
-	$Screen.hide()
+	unequip=false
+	show_details(true)
 
 func explode(here):
 	var fx = consume.instantiate()

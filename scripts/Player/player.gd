@@ -248,7 +248,7 @@ func player_movement(delta):
 		val = 5
 	dodge(delta*val)
 	if is_dodging:
-		dodge_speed = 2
+		dodge_speed = 1.5
 		direction=last_direction
 		velocity = direction * max_speed * dodge_speed
 	else:

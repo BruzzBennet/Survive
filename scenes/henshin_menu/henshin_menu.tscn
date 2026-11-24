@@ -19,6 +19,13 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="LabelSettings" id="LabelSettings_5jcjx"]
+line_spacing = 0.0
+font = ExtResource("6_vrd3v")
+font_size = 11
+outline_size = 3
+outline_color = Color(0.33511624, 0.3351163, 0.33511612, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1lyw"]
 bg_color = Color(0.025840001, 0.025840001, 0.025840001, 0.95000005)
 border_width_left = 1
@@ -44,10 +51,6 @@ font_size = 11
 line_spacing = 0.0
 font = ExtResource("4_y7d4b")
 font_size = 11
-
-[sub_resource type="LabelSettings" id="LabelSettings_5jcjx"]
-font = ExtResource("6_vrd3v")
-font_size = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkji6"]
 bg_color = Color(0.24313726, 0.20784314, 0.27450982, 1)
@@ -90,49 +93,30 @@ layout_mode = 0
 offset_right = 640.0
 offset_bottom = 320.0
 
-[node name="PanelContainer" type="PanelContainer" parent="Screen" unique_id=2068040730]
-layout_mode = 0
-offset_left = 247.0
-offset_top = 6.0
-offset_right = 497.0
-offset_bottom = 62.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_f1lyw")
-
-[node name="Label" type="Label" parent="Screen" unique_id=1016155828]
-layout_mode = 0
-offset_left = 248.0
-offset_top = 9.0
-offset_right = 497.0
-offset_bottom = 25.0
-label_settings = SubResource("LabelSettings_1iwen")
-autowrap_mode = 3
-
-[node name="Label2" type="Label" parent="Screen" unique_id=279855390]
-layout_mode = 0
-offset_left = 248.0
-offset_top = 18.0
-offset_right = 497.0
-offset_bottom = 34.0
-label_settings = SubResource("LabelSettings_y7d4b")
-autowrap_mode = 3
-
 [node name="Instructions" type="Node2D" parent="Screen" unique_id=252577925]
 
 [node name="Label2" type="Label" parent="Screen/Instructions" unique_id=1647645517]
-offset_left = 51.0
+offset_left = 39.0
 offset_top = 65.0
-offset_right = 91.0
-offset_bottom = 88.0
-text = "K/X"
+offset_right = 89.0
+offset_bottom = 100.0
+text = "K/X
+Equip
+weapon"
 label_settings = SubResource("LabelSettings_5jcjx")
+horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="Screen/Instructions" unique_id=2051838034]
-offset_left = 18.0
+offset_left = 8.0
 offset_top = 65.0
-offset_right = 58.0
-offset_bottom = 88.0
-text = "Z/J"
+offset_right = 48.0
+offset_bottom = 119.0
+text = "J/Z
+Equip
+Suit
+"
 label_settings = SubResource("LabelSettings_5jcjx")
+horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Screen/Instructions" unique_id=1237798668]
 offset_left = 113.0
@@ -141,8 +125,35 @@ offset_right = 230.0
 offset_bottom = 88.0
 text = "C/L - UNEQUIP/DROP"
 label_settings = SubResource("LabelSettings_5jcjx")
+horizontal_alignment = 1
 
 [node name="ItemUpDown" parent="Screen/Instructions" unique_id=329888079 instance=ExtResource("7_y7d4b")]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2068040730]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 7.0
+offset_right = 477.0
+offset_bottom = 59.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f1lyw")
+
+[node name="Label" type="Label" parent="." unique_id=1016155828]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 10.0
+offset_right = 475.0
+offset_bottom = 26.0
+label_settings = SubResource("LabelSettings_1iwen")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="." unique_id=279855390]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 19.0
+offset_right = 475.0
+offset_bottom = 35.0
+label_settings = SubResource("LabelSettings_y7d4b")
+autowrap_mode = 3
 
 [node name="Panel" type="Node2D" parent="." unique_id=373129143]
 unique_name_in_owner = true

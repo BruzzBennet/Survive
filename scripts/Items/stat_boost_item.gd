@@ -10,10 +10,10 @@ func build(boost:Stat_Boost):
 	# if boost.mon_sprite:
 	# 	$MonSpirit.build_Mon(boost.mon_sprite)
 	item=boost
-	var item_is = "to Weapon"
+	var item_is = "to equipped Weapon"
 	if !weapon:
-		item_is="to Suit"
-	$Label.text= stat_shwocase(boost) + item_is
+		item_is="to equipped Suit"
+	$Label.text= "Give\n" + stat_shwocase(boost) + item_is
 	
 func stat_shwocase(equipment:Stat_Boost):
 	var desc=""
@@ -74,7 +74,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				body.stats_setup(GLOBAL.suit,equipment)
 			else:
 				body.stats_setup(equipment,GLOBAL.weapon)
-
+				
 			PLAYSFX.recover()
 		else:
 			extra_points()

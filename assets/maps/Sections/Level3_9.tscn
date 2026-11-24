@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://couo337d0cehh" path="res://assets/Tiles/Tiles.png" id="1_85qq4"]
 [ext_resource type="PackedScene" uid="uid://bxays1qgt17kk" path="res://scenes/Characters/spawner.tscn" id="2_h4txq"]
+[ext_resource type="PackedScene" uid="uid://cyeopohejc7lx" path="res://scenes/maps/poison_particles.tscn" id="3_h4txq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_17ebl"]
 texture = ExtResource("1_85qq4")
@@ -122,3 +123,9 @@ position = Vector2(64, 16)
 
 [node name="Item" parent="." unique_id=299823218 instance=ExtResource("2_h4txq")]
 position = Vector2(64, 112)
+
+[node name="CPUParticles2D2" parent="." unique_id=369484791 instance=ExtResource("3_h4txq")]
+position = Vector2(48, 80)
+
+[node name="CPUParticles2D3" parent="." unique_id=770027367 instance=ExtResource("3_h4txq")]
+position = Vector2(80, 80)
