@@ -4,7 +4,6 @@
 
 [resource]
 script = ExtResource("1_61dbr")
-stamina_boost = -1
-bullet_reach_boost = 1
+bullet_power_boost = -1
 defense_boost = -1
 metadata/_custom_type_script = "uid://84qpp678qnu4"

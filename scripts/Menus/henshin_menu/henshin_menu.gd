@@ -12,6 +12,8 @@ var consume: PackedScene = preload("res://scenes/DiedExplosion.tscn")
 var suit_stat_boost=GLOBAL.suit.stat_boost
 var weapon_stat_boost=GLOBAL.weapon.stat_boost
 var unequip:=false
+var buffs:=""
+var debuffs:=""
 
 func _ready() -> void:
 	deck_size=GLOBAL.deck.size()
@@ -51,18 +53,34 @@ func check_for_update():
 		update_deck()
 		refresh_icons()	
 		deck_size=GLOBAL.deck.size()
+		SCORE.save_deck()
 
 func show_details(total:=false):
 	if total:
-		description("OVERALL STATS: ",global_stat_showcase())
-		$Screen.hide()
-		$Screen.set_process(false)
+		description("Level "+overall_level(),global_stat_showcase())
+		if !unequip and $Screen.can_process()==true:
+			$Screen.hide()
+			$Screen.set_process(false)
 	else:
 		$Screen.set_process(true)
 		$Screen.show()
 
+func overall_level():
+	var suit_level=0
+	var weapon_level=0
+	var suit=GLOBAL.suit
+	var weapon=GLOBAL.weapon
+	if suit!=GLOBAL.base_suit:
+		suit_level=suit.mon_level
+	if weapon!=GLOBAL.base_weapon:
+		weapon_level=weapon.mon_level
+	return str(1+suit_level+weapon_level)
+
 func global_stat_showcase():
+		buffs=""
+		debuffs=""
 		var desc=""
+		var this_desc=""
 		var suit=GLOBAL.suit.stat_boost
 		var weapon=GLOBAL.weapon.stat_boost
 		var bullet_speed_boost=weapon.bullet_speed_boost+suit.bullet_speed_boost
@@ -70,21 +88,43 @@ func global_stat_showcase():
 		var bullet_power_boost=weapon.bullet_power_boost+suit.bullet_power_boost
 		var bullet_reach_boost = weapon.bullet_reach_boost+suit.bullet_reach_boost
 		var defense_boost=weapon.defense_boost+suit.defense_boost
+		# if get_player():
+		var check_this=GLOBAL.player_type.resource_path
+		match check_this:
+			GLOBAL.slasher:
+				bullet_power_boost+=1
+			GLOBAL.shooter:
+				bullet_reach_boost+=1
+			GLOBAL.dasher:
+				bullet_speed_boost+=1
 		if bullet_speed_boost!=0:
-			desc+="SPD " + ifplus(bullet_speed_boost) + ".  "
+			this_desc="SPD " + ifplus(bullet_speed_boost) + ".  "
+			order_buff(bullet_speed_boost,this_desc)
 		if stamina_boost!=0:
-			desc+="AMO " + ifplus(stamina_boost) + ".  "
+			this_desc="AMO " + ifplus(stamina_boost) + ".  "
+			order_buff(stamina_boost,this_desc)
 		if bullet_power_boost!=0:
-			desc+="PRC " + ifplus(bullet_power_boost) + ".  "
+			this_desc="PRC " + ifplus(bullet_power_boost) + ".  "
+			order_buff(bullet_power_boost,this_desc)
 		if bullet_reach_boost!=0:
-			desc+="RCH " + ifplus(bullet_reach_boost) + ".  "
+			this_desc="RCH " + ifplus(bullet_reach_boost) + ".  "
+			order_buff(bullet_reach_boost,this_desc)
 		if defense_boost!=0:
-			desc+="DEF " + ifplus(defense_boost) + ".  "
+			this_desc="DEF " + ifplus(defense_boost) + ".  "
+			order_buff(defense_boost,this_desc)
 		if GLOBAL.suit.equipment_description:
-			desc+="\n"+GLOBAL.suit.equipment_description
+			desc+=GLOBAL.suit.equipment_description + "\n"
 		if GLOBAL.weapon.equipment_description:
-			desc+="\n"+GLOBAL.weapon.equipment_description
-		return desc
+			desc+=GLOBAL.weapon.equipment_description + "\n"
+		if buffs=="" and debuffs=="" and desc=="":
+			return "(NO Stat Boosts)"
+		return buffs+debuffs+"\n"+desc
+
+func order_buff(value:int, desc:String):
+	if value>0:
+		buffs+=desc
+	elif value<0:
+		debuffs+=desc
 
 func _physics_process(_delta: float):
 	if !get_tree().paused:
@@ -177,6 +217,7 @@ func discard(button: Button):
 			body.equip(GLOBAL.base_suit,GLOBAL.weapon)
 		drop_card(item)
 		GLOBAL.deck.erase(item)
+		SCORE.save_deck()
 		PLAYSFX.unequip()
 		button.get_child(0).visible = false	
 
@@ -224,24 +265,31 @@ func display_info(button: Button):
 
 func stat_info(item:Equipment):
 	var desc = stat_shwocase(item.stat_boost)+item.equipment_description
-	description(item.mon_name,desc,item.mon_level)
+	description(item.mon_name,desc,item.mon_level,item.mon_max_level)
 
 func stat_shwocase(equipment:Stat_Boost):
+		buffs=""
+		debuffs=""
 		var desc=""
 		if equipment.bullet_speed_boost!=0:
-			desc+="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
+			desc="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
+			order_buff(equipment.bullet_speed_boost,desc)
 		if equipment.stamina_boost!=0:
-			desc+="Ammo " + ifplus(equipment.stamina_boost) + ". "
+			desc="Ammo " + ifplus(equipment.stamina_boost) + ". "
+			order_buff(equipment.stamina_boost,desc)
 		if equipment.bullet_power_boost!=0:
-			desc+="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
+			desc="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
+			order_buff(equipment.bullet_power_boost,desc)
 		if equipment.bullet_reach_boost!=0:
-			desc+="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "
+			desc="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "
+			order_buff(equipment.bullet_reach_boost,desc)
 		if equipment.defense_boost!=0:
-			desc+="Defense " + ifplus(equipment.defense_boost) + ". "
-		if desc == "":
-			return desc
+			desc="Defense " + ifplus(equipment.defense_boost) + ". "
+			order_buff(equipment.defense_boost,desc)
+		if buffs == "" and debuffs=="":
+			return ""
 		else:
-			return desc + "\n"
+			return buffs + debuffs + "\n"
 
 func ifplus(value:int):
 	if value>0:
@@ -249,8 +297,7 @@ func ifplus(value:int):
 	else:
 		return str(value)
 
-func description(item_name:String, desc:String,mon_level:int=0):
-	var max_level=GLOBAL.mon_max_level
+func description(item_name:String, desc:String,mon_level:int=0,max_level:int=5):
 	if item_name=="" && desc=="":
 		$Label.text=""
 		$Label2.text=""
@@ -336,20 +383,21 @@ func equip_weapon(button,non_global:=true,redo:=true):
 func unequip_weapon(body,template_weapon):
 	ui.set_weapon()
 	call_deferred("switch_weapon", template_weapon, body, GLOBAL.base_player_type)
+	unequip=true
 	PLAYSFX.unequip()
 
 
 func switch_weapon(weapon,body,type):
-	var player_scene
-	player_scene=type
-	GLOBAL.player_type=player_scene
+	var player_scene=type
 	var this_player = player_scene.instantiate()
 	get_tree().current_scene.add_child(this_player)
 	this_player.position = body.global_position
 	body.queue_free()
 	this_player.equip(GLOBAL.suit,weapon)
 	GLOBAL.weapon=weapon
-		
+	GLOBAL.player_type=player_scene
+	show_details(true)
+	
 
 func henshin(body):
 	PLAYSFX.equip()
@@ -376,6 +424,7 @@ func screen():
 			open_menu()
 		else:
 			close_menu()
+			PLAYSFX.MenuSelect()
 
 func open_menu():
 	# update_deck()
@@ -393,9 +442,9 @@ func close_menu():
 		i.release_focus()
 	GLOBAL.about_to_henshin=false
 	was_pressed=true
-	PLAYSFX.MenuSelect()
 	unequip=false
 	show_details(true)
+	
 
 func explode(here):
 	var fx = consume.instantiate()

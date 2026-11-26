@@ -56,6 +56,8 @@ func update_ammo():
 	elif current_ammo >= (max_ammo*3/10):
 		set_color(Color.YELLOW)
 	else:
+		# if current_ammo <= (max_ammo*3/10) and current_ammo >= (max_ammo*2/10):
+		# PLAYSFX.alert()
 		set_color(Color.RED)		
 
 

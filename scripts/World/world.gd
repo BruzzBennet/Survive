@@ -9,7 +9,7 @@ func _ready() -> void:
 	var bus_index = AudioServer.get_bus_index("SFX")
 	AudioServer.set_bus_mute(bus_index, false)
 	spawn_level(this_level)
-	SCORE.get_highest()
+	# SCORE.load_data()
 
 func spawn_level(level_to_spawn:level):
 	map_layout = level_to_spawn.map_layout.instantiate()

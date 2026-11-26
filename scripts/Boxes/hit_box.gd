@@ -2,7 +2,7 @@ extends Area2D
 class_name HitBox_Component
 
 @export var attack: Attack
-var fx = preload("res://scenes/hurtParticles.tscn").instantiate()
+var fx = preload("res://scenes/hurtParticles.tscn")
 
 func _on_area_entered(body):
 	if body is HurtBox_Component: 
@@ -15,8 +15,9 @@ func _on_area_entered(body):
 		parried()
 
 func parried():
-	fx.global_position = global_position
-	get_tree().current_scene.add_child(fx)
+	var effect=fx.instantiate()
+	effect.global_position = global_position
+	get_tree().current_scene.add_child(effect)
 
 func _ready() -> void:
 	if attack:

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ctewntuurtrpf"]
+
+[ext_resource type="Script" uid="uid://b0aeprpcyjv23" path="res://scripts/World/card_saver.gd" id="1_4pcvg"]
+
+[node name="Area2D" type="Area2D" unique_id=202437719]
+script = ExtResource("1_4pcvg")

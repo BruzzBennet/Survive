@@ -8,7 +8,7 @@ var base_health:=100
 var base_enemy_amount: = 2
 var base_ammo: = 0.65
 var base_defense:=14.0
-var mon_max_level:=7
+# var mon_max_level:=7
 
 var weaponless = "res://scenes/PlayerTypes/weaponless.tscn"
 var shooter= "res://scenes/PlayerTypes/Shooter.tscn"
@@ -53,14 +53,16 @@ func mute_sfx():
 		AudioServer.set_bus_mute(bus_index, false)
 		GLOBAL.sfx_on=true
 
-var deck = []
+var deck: Array[Equipment]
 var deck_size:= 3
 
 func add_card(card:Equipment):
 	if deck.size() < deck_size:
 		deck.append(card)
+		SCORE.save_deck()
 
 func restart():
+	SCORE.heal_mons()
 	SCORE.actual=0
 	player_type=base_player_type
 	weapon = base_weapon

@@ -61,12 +61,14 @@ func equip(this_suit:Equipment,this_weapon:Equipment):
 func stats_setup(this_suit:Equipment,this_weapon:Equipment):
 	var suit_boost=this_suit.stat_boost
 	var weapon_boost=this_weapon.stat_boost
-	max_speed=GLOBAL.max_speed + ((GLOBAL.max_speed * 0.1) * (suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost))
+	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost)
+	if weapon_is == type.boot:
+		new_speed+=1
+	max_speed=GLOBAL.max_speed + ((GLOBAL.max_speed * 0.1) * new_speed)
 	$HurtBox.defense = GLOBAL.defense + suit_boost.defense_boost+weapon_boost.defense_boost
 	var new_ammo = 1.0 - (0.25 * (suit_boost.stamina_boost+weapon_boost.stamina_boost))
 	ammo_reduce = max(new_ammo,0.05)
-	if weapon_is == type.boot:
-		max_speed+=(GLOBAL.max_speed * 0.1)
+	
 
 func equip_weapon(this_weapon:Equipment):
 	GLOBAL.weapon=this_weapon

@@ -114,6 +114,7 @@ henshin_menu={
 2d_physics/layer_4="Player"
 2d_physics/layer_5="damaging_player"
 2d_physics/layer_6="player_bullets"
+2d_physics/layer_7="item"
 
 [physics]
 

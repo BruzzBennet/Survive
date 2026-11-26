@@ -5,7 +5,6 @@ var was_pressed := false
 func _ready():
 	var bus_index = AudioServer.get_bus_index("SFX")
 	AudioServer.set_bus_mute(bus_index, false)
-	SCORE.get_highest()
 	$Transition.color = Color.BLACK
 	$Transition/AnimationPlayer.play("Fade_Out")
 	$Panel/VBoxContainer/Restart.grab_focus()

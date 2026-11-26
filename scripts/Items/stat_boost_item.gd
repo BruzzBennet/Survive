@@ -13,7 +13,7 @@ func build(boost:Stat_Boost):
 	var item_is = "to equipped Weapon"
 	if !weapon:
 		item_is="to equipped Suit"
-	$Label.text= "Give\n" + stat_shwocase(boost) + item_is
+	$Label.text= "LEVEL UP!\n" + "Give " + stat_shwocase(boost) + item_is
 	
 func stat_shwocase(equipment:Stat_Boost):
 	var desc=""
@@ -52,7 +52,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				return
 			equipment=body.suit
 
-		if equipment.mon_level<GLOBAL.mon_max_level:	
+		if equipment.mon_level<equipment.mon_max_level:	
 
 			boost_this=equipment.stat_boost.duplicate()
 

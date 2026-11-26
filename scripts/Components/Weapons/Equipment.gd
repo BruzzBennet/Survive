@@ -31,7 +31,8 @@ enum shot_pattern{
 @export var stat_boost: Stat_Boost
 @export var effect_added: PackedScene
 
+@export var mon_level:=1
+@export var mon_max_level:=5
+@export var current_ammo: float = 100.0
 var max_ammo: float = 100.0
-var current_ammo: float = 100.0
 var broken:=false
-var mon_level:=1

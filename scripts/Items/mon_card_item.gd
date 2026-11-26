@@ -1,26 +1,59 @@
 extends Node2D
+class_name MonCard
 
 @export var item: Equipment
 @export var duplicated:=false
+var view_ammo:=false
+var saved_index: int = -1
+var mon_pod:=false
 
 func _ready() -> void:
 	if duplicated:
 		new_item(item)
 	build_w_Mon(item)
+	if view_ammo:
+		show_ammo(item)
 		
+func show_ammo(equipment:Equipment):
+	var ammo=$Ammo
+	ammo.visible=true
+	ammo.set_process(true)
+	var max_ammo
+	var current_ammo
+	max_ammo=equipment.max_ammo
+	current_ammo=equipment.current_ammo
+	ammo.max_value=max_ammo
+	ammo.value=current_ammo
+	if current_ammo >= (max_ammo*6/10):
+		set_color(Color(0.0,0.5,0.65,1.0))
+	elif current_ammo >= (max_ammo*3/10):
+		set_color(Color.YELLOW)
+	else:
+		set_color(Color.RED)
+	
+func set_color(color):
+	var sb = $Ammo.get_theme_stylebox("fill") as StyleBoxFlat
+	sb.bg_color=color
 
 func build_w_Mon(this_one_item: Equipment):
+	if get_tree().current_scene.scene_file_path == "res://scenes/worlds/mon_poc_world.tscn":
+		mon_pod=true
+
 	if this_one_item.mon_sprite:
 			$MonSpirit.build_Mon(this_one_item.mon_sprite)
-	description(this_one_item.mon_name,stat_shwocase(this_one_item.stat_boost)+this_one_item.equipment_description)
-	# item_icon_is(this_one_item)
+	
+	var this_name=this_one_item.mon_name
+	if mon_pod:
+		this_name+= "\nLevel " +  str(this_one_item.mon_level) + "/" + str(this_one_item.mon_max_level)
+	
+	description(this_name,stat_shwocase(this_one_item.stat_boost)+this_one_item.equipment_description)
 
 func description(item_name:String, desc:String):
 	$PanelContainer/Label.text=item_name + ":\n" + desc
 
 func stat_shwocase(equipment:Stat_Boost):
 		var desc=""
-		if get_tree().current_scene.scene_file_path == "res://scenes/worlds/mon_poc_world.tscn":
+		if mon_pod:
 			if equipment.bullet_speed_boost!=0:
 				desc+="SPD " + ifplus(equipment.bullet_speed_boost) + ". "
 			if equipment.stamina_boost!=0:
@@ -83,7 +116,9 @@ func _on_area_2d_body_entered(body) -> void:
 func add_card():
 	if GLOBAL.deck.size() < GLOBAL.deck_size:
 			PLAYSFX.get_card()
-			GLOBAL.add_card(item)						
+			GLOBAL.add_card(item)
+			if saved_index>=0:
+				SCORE.remove_mon(saved_index)				
 			queue_free()
 
 func switch_weapon_to_item(body):

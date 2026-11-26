@@ -26,6 +26,7 @@ func simple_shot(pos,dir):
 	var anim_name
 	var bullet=parent.duplicate()
 	bullet.enemies_pierced-=1
+	# bullet.reach_check=parent.reach_check
 	for child in bullet.get_children():
 		if child.is_in_group("pops"):
 			child.free()
