@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://di42raarn7g2q" path="res://assets/Weapons/Blade/Clamik_Club.png" id="1_7u7v1"]
 [ext_resource type="Resource" uid="uid://r6y04rseflhk" path="res://resources/characters/MR/palettes/blue.tres" id="2_ludv3"]
 [ext_resource type="PackedScene" uid="uid://e7k5wcox11oq" path="res://scenes/bullets/clamik_bullet.tscn" id="3_cbbpt"]
+[ext_resource type="Texture2D" uid="uid://bf1t17fkbue2w" path="res://assets/Weapons/Boots/Boot_Clamik.png" id="3_ludv3"]
 [ext_resource type="Texture2D" uid="uid://cou1wvvknd3kc" path="res://assets/Weapons/Guns/Clamik_Gun.png" id="4_ykp8k"]
 [ext_resource type="Texture2D" uid="uid://dutg1bfd3qpk3" path="res://assets/MR/BodyParts/Helmets/Helmet_Clamik.png" id="5_vfmci"]
 [ext_resource type="Texture2D" uid="uid://l8hg62j8xwrl" path="res://assets/cards/Mons/Clamik.png" id="6_w2b41"]
@@ -18,6 +19,7 @@ helmet = ExtResource("5_vfmci")
 body_palette = ExtResource("2_ludv3")
 blade_sprite = ExtResource("1_7u7v1")
 gun_sprite = ExtResource("4_ykp8k")
+boot_sprite = ExtResource("3_ludv3")
 bullet_scene = ExtResource("3_cbbpt")
 normal_attack_sfx = ExtResource("7_r47qc")
 special_attack_sfx = ExtResource("7_r47qc")

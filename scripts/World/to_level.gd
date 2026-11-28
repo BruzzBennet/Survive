@@ -4,7 +4,8 @@ extends Area2D
 
 enum scene_is{
 	tutorial,
-	mon_pod
+	mon_pod,
+	character_changer
 }
 
 var level_is="res://scenes/worlds/start_world.tscn"
@@ -18,6 +19,8 @@ func match_level():
 			level_is="res://scenes/worlds/start_world.tscn"
 		scene_is.mon_pod:
 			level_is="res://scenes/worlds/mon_poc_world.tscn"
+		scene_is.character_changer:
+			level_is="res://scenes/worlds/character_changer_world.tscn"
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player_Unit:

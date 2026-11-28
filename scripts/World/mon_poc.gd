@@ -6,6 +6,9 @@ var card=preload("res://scenes/items/Mon_card_item.tscn")
 
 func _ready() -> void:
 	BGM.playMenuMusic()
+	match GLOBAL.last_scene:
+		"res://scenes/worlds/character_changer_world.tscn":
+			$PlayerSpawn.global_position=Vector2(576,64)
 	$PlayerSpawn.spawn_player()
 	block_new_saves()
 	show_saved_mons()

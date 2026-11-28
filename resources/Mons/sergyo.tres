@@ -24,4 +24,5 @@ gun_sprite = ExtResource("5_bmvuv")
 boot_sprite = ExtResource("3_3kexq")
 bullet_scene = ExtResource("2_cu4v3")
 stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

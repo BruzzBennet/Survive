@@ -14,6 +14,7 @@ var weapon_stat_boost=GLOBAL.weapon.stat_boost
 var unequip:=false
 var buffs:=""
 var debuffs:=""
+# var total_level:=0
 
 func _ready() -> void:
 	deck_size=GLOBAL.deck.size()
@@ -74,7 +75,8 @@ func overall_level():
 		suit_level=suit.mon_level
 	if weapon!=GLOBAL.base_weapon:
 		weapon_level=weapon.mon_level
-	return str(1+suit_level+weapon_level)
+	var total_level=1+suit_level+weapon_level
+	return str(total_level)
 
 func global_stat_showcase():
 		buffs=""
@@ -297,11 +299,11 @@ func ifplus(value:int):
 	else:
 		return str(value)
 
-func description(item_name:String, desc:String,mon_level:int=0,max_level:int=5):
+func description(item_name:String, desc:String,mon_level:int=-1,max_level:int=5):
 	if item_name=="" && desc=="":
 		$Label.text=""
 		$Label2.text=""
-	elif mon_level<=0:
+	elif mon_level<0:
 		$Label.text=item_name
 		$Label2.text=desc
 	else:

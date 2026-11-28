@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://decanu1a0hm3i" path="res://resources/characters/MR/palettes/silver.tres" id="2_hsflm"]
 [ext_resource type="Texture2D" uid="uid://rtmlx08v16wn" path="res://assets/Weapons/Boots/Boot_Icie.png" id="3_cytpf"]
 [ext_resource type="PackedScene" uid="uid://cerk25av7crwp" path="res://scenes/bullets/icie_bullet.tscn" id="4_mvh47"]
+[ext_resource type="Texture2D" uid="uid://d16t3pwwxx15j" path="res://assets/Weapons/Guns/Icie_Gun.png" id="5_hsflm"]
 [ext_resource type="Texture2D" uid="uid://bkj4tucybt55q" path="res://assets/MR/BodyParts/Helmets/Helmet_Icie.png" id="5_pje5w"]
 [ext_resource type="Texture2D" uid="uid://cleh4jl3qnv3s" path="res://assets/cards/Mons/icie.png" id="6_o7stp"]
 [ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_dxqlf"]
@@ -18,6 +19,7 @@ mon_name = "Icie"
 helmet = ExtResource("5_pje5w")
 body_palette = ExtResource("2_hsflm")
 blade_sprite = ExtResource("1_mvh47")
+gun_sprite = ExtResource("5_hsflm")
 boot_sprite = ExtResource("3_cytpf")
 bullet_scene = ExtResource("4_mvh47")
 shot_type = 4

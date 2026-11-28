@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bh3l7510kasd5"]
+
+[ext_resource type="FontFile" uid="uid://bcw8ds3wtqx7e" path="res://assets/fonts/hero-italic.ttf" id="1_td7e5"]
+
+[resource]
+line_spacing = 0.0
+font = ExtResource("1_td7e5")
+font_size = 14
+font_color = Color(0.45490196, 0.4627451, 0.6666667, 1)

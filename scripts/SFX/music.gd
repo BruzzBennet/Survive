@@ -68,9 +68,10 @@ func GameOver():
 	gameOverTune.play()
 
 func playMenuMusic():
-	stopMusic()
-	current_bgm = menuTune
-	menuTune.play()
+	if not menuTune.is_playing():
+		stopMusic()
+		current_bgm = menuTune
+		menuTune.play()
 	
 func playOverworldMusic():
 	stopMusic()
