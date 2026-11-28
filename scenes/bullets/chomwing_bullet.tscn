@@ -9,8 +9,7 @@
 script = ExtResource("4_ah5l5")
 metadata/_custom_type_script = "uid://doj80p0chh8d7"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y25gk"]
-size = Vector2(24, 9)
+[sub_resource type="CircleShape2D" id="CircleShape2D_qf8ue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eoqba"]
 size = Vector2(24, 9)
@@ -475,7 +474,7 @@ attack = SubResource("Resource_qncy5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=405795565]
 position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_y25gk")
+shape = SubResource("CircleShape2D_qf8ue")
 debug_color = Color(1, 0, 0, 0.42000002)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=534475717]
