@@ -85,11 +85,12 @@ func global_stat_showcase():
 		var this_desc=""
 		var suit=GLOBAL.suit.stat_boost
 		var weapon=GLOBAL.weapon.stat_boost
-		var bullet_speed_boost=weapon.bullet_speed_boost+suit.bullet_speed_boost
-		var stamina_boost=weapon.stamina_boost+suit.stamina_boost
-		var bullet_power_boost=weapon.bullet_power_boost+suit.bullet_power_boost
-		var bullet_reach_boost = weapon.bullet_reach_boost+suit.bullet_reach_boost
-		var defense_boost=weapon.defense_boost+suit.defense_boost
+		var base=GLOBAL.current_character()
+		var bullet_speed_boost=weapon.bullet_speed_boost+suit.bullet_speed_boost+base.bullet_speed_boost
+		var stamina_boost=weapon.stamina_boost+suit.stamina_boost+base.stamina_boost
+		var bullet_power_boost=weapon.bullet_power_boost+suit.bullet_power_boost+base.bullet_power_boost
+		var bullet_reach_boost = weapon.bullet_reach_boost+suit.bullet_reach_boost+base.bullet_reach_boost
+		var defense_boost=weapon.defense_boost+suit.defense_boost+base.defense_boost
 		# if get_player():
 		var check_this=GLOBAL.player_type.resource_path
 		match check_this:
@@ -322,12 +323,12 @@ func equip_suit(button,non_global:=true,redo:=true):
 	current_suit=button.get_child(0)
 	if !non_global:
 		button.get_child(0).show_ammo()
-		equipment=GLOBAL.base_weapon
+		equipment=GLOBAL.base_suit
 		if redo:
 			equipment=GLOBAL.weapon
 			current_suit=current_weapon
 	if GLOBAL.suit != equipment:
-		if equipment==GLOBAL.base_weapon:
+		if equipment==GLOBAL.base_suit:
 			PLAYSFX.unequip()
 			ui.set_suit()
 		else:

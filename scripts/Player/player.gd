@@ -50,7 +50,7 @@ func _ready():
 	starting_invincibility=false
 
 
-func equip(this_suit:Equipment,this_weapon:Equipment):
+func equip(this_suit:Equipment=suit,this_weapon:Equipment=weapon):
 	suit=this_suit
 	weapon=this_weapon
 	equip_suit(this_suit)
@@ -58,15 +58,16 @@ func equip(this_suit:Equipment,this_weapon:Equipment):
 	$BulletManager.setup(this_weapon,this_suit,weapon_type,melee_shot_pattern,shot_pattern)
 	stats_setup(this_suit,this_weapon)
 
-func stats_setup(this_suit:Equipment,this_weapon:Equipment):
+func stats_setup(this_suit:Equipment=suit,this_weapon:Equipment=weapon):
 	var suit_boost=this_suit.stat_boost
 	var weapon_boost=this_weapon.stat_boost
-	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost)
+	var base=GLOBAL.current_character()
+	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost+base.bullet_speed_boost)
 	if weapon_is == type.boot:
 		new_speed+=1
 	max_speed=GLOBAL.max_speed + ((GLOBAL.max_speed * 0.1) * new_speed)
-	$HurtBox.defense = GLOBAL.defense + suit_boost.defense_boost+weapon_boost.defense_boost
-	var new_ammo = 1.0 - (0.25 * (suit_boost.stamina_boost+weapon_boost.stamina_boost))
+	$HurtBox.defense = GLOBAL.defense + suit_boost.defense_boost+weapon_boost.defense_boost+base.defense_boost
+	var new_ammo = 1.0 - (0.25 * (suit_boost.stamina_boost+weapon_boost.stamina_boost+base.stamina_boost))
 	ammo_reduce = max(new_ammo,0.05)
 	
 

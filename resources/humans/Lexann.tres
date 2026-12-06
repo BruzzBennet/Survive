@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Equipment" format=3 uid="uid://duicdmhry451n"]
+
+[ext_resource type="Texture2D" uid="uid://lthgfou14u5y" path="res://assets/Weapons/Blade/Blade.png" id="1_vyufw"]
+[ext_resource type="Resource" uid="uid://cgmafrinwcw2i" path="res://resources/characters/MR/palettes/black.tres" id="2_3v5j7"]
+[ext_resource type="Texture2D" uid="uid://ddps1u5bhw5fe" path="res://assets/Weapons/Boots/Boot_1.png" id="3_ywpkg"]
+[ext_resource type="PackedScene" uid="uid://dcclv4wy77u2a" path="res://scenes/bullets/slash_bullet.tscn" id="4_ahqs8"]
+[ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_ivd17"]
+[ext_resource type="Texture2D" uid="uid://bhsm4sdlk8b5k" path="res://assets/human_heads/Lex.png" id="6_ye0xh"]
+[ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_rduaj"]
+[ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_lys68"]
+[ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_0q12n"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="10_y2e2i"]
+
+[sub_resource type="Resource" id="Resource_fu3nm"]
+script = ExtResource("10_y2e2i")
+stamina_boost = 1
+bullet_power_boost = -1
+metadata/_custom_type_script = "uid://84qpp678qnu4"
+
+[resource]
+script = ExtResource("8_lys68")
+mon_name = "Lexann"
+helmet = ExtResource("6_ye0xh")
+body_palette = ExtResource("2_3v5j7")
+blade_sprite = ExtResource("1_vyufw")
+gun_sprite = ExtResource("5_ivd17")
+boot_sprite = ExtResource("3_ywpkg")
+bullet_scene = ExtResource("4_ahqs8")
+stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
+metadata/_custom_type_script = "uid://d4dsworwk7sp"

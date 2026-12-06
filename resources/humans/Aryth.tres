@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Equipment" format=3 uid="uid://byeb4cx4s3k1e"]
+
+[ext_resource type="Texture2D" uid="uid://lthgfou14u5y" path="res://assets/Weapons/Blade/Blade.png" id="1_5q7ir"]
+[ext_resource type="Resource" uid="uid://cgmafrinwcw2i" path="res://resources/characters/MR/palettes/black.tres" id="2_u221s"]
+[ext_resource type="Texture2D" uid="uid://ddps1u5bhw5fe" path="res://assets/Weapons/Boots/Boot_1.png" id="3_u2cos"]
+[ext_resource type="PackedScene" uid="uid://dcclv4wy77u2a" path="res://scenes/bullets/slash_bullet.tscn" id="4_kn0lv"]
+[ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_1fj36"]
+[ext_resource type="Texture2D" uid="uid://cb0nw655mg0jm" path="res://assets/human_heads/Aryth.png" id="6_np8yy"]
+[ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_t24sb"]
+[ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_tko3s"]
+[ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_ahdhy"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="10_q606c"]
+
+[sub_resource type="Resource" id="Resource_fu3nm"]
+script = ExtResource("10_q606c")
+bullet_power_boost = -1
+defense_boost = 1
+metadata/_custom_type_script = "uid://84qpp678qnu4"
+
+[resource]
+script = ExtResource("8_tko3s")
+mon_name = "Aryth"
+helmet = ExtResource("6_np8yy")
+body_palette = ExtResource("2_u221s")
+blade_sprite = ExtResource("1_5q7ir")
+gun_sprite = ExtResource("5_1fj36")
+boot_sprite = ExtResource("3_u2cos")
+bullet_scene = ExtResource("4_kn0lv")
+stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
+metadata/_custom_type_script = "uid://d4dsworwk7sp"

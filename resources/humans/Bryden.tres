@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Equipment" format=3 uid="uid://dergqbcccoidc"]
+
+[ext_resource type="Texture2D" uid="uid://lthgfou14u5y" path="res://assets/Weapons/Blade/Blade.png" id="1_6r34b"]
+[ext_resource type="Resource" uid="uid://cgmafrinwcw2i" path="res://resources/characters/MR/palettes/black.tres" id="2_wbhee"]
+[ext_resource type="Texture2D" uid="uid://ddps1u5bhw5fe" path="res://assets/Weapons/Boots/Boot_1.png" id="3_cyiik"]
+[ext_resource type="PackedScene" uid="uid://dcclv4wy77u2a" path="res://scenes/bullets/slash_bullet.tscn" id="4_2vvb0"]
+[ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_s5kt5"]
+[ext_resource type="Texture2D" uid="uid://clq0deby18hsb" path="res://assets/human_heads/Bryden.png" id="6_ccdrq"]
+[ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_of8aj"]
+[ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_05mh0"]
+[ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_egnab"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="10_kubnm"]
+
+[sub_resource type="Resource" id="Resource_fu3nm"]
+script = ExtResource("10_kubnm")
+bullet_power_boost = 1
+bullet_reach_boost = -1
+metadata/_custom_type_script = "uid://84qpp678qnu4"
+
+[resource]
+script = ExtResource("8_05mh0")
+mon_name = "Bryden"
+helmet = ExtResource("6_ccdrq")
+body_palette = ExtResource("2_wbhee")
+blade_sprite = ExtResource("1_6r34b")
+gun_sprite = ExtResource("5_s5kt5")
+boot_sprite = ExtResource("3_cyiik")
+bullet_scene = ExtResource("4_2vvb0")
+stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
+metadata/_custom_type_script = "uid://d4dsworwk7sp"

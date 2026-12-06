@@ -56,6 +56,12 @@ func mute_sfx():
 var deck: Array[Equipment]
 var deck_size:= 3
 
+func current_character():
+	if base_suit not in [weapon,suit]:
+		return base_suit.stat_boost
+	else:
+		return Stat_Boost.new()
+
 func add_card(card:Equipment):
 	if deck.size() < deck_size:
 		deck.append(card)
@@ -66,7 +72,7 @@ func restart():
 	SCORE.actual=0
 	player_type=base_player_type
 	weapon = base_weapon
-	suit= weapon
+	suit= base_suit
 	starting_enemy_amount= base_enemy_amount
 	increase_dificulty = 0.0
 	max_speed = 200

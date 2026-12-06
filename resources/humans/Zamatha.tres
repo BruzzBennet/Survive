@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Equipment" format=3 uid="uid://c7f38q1tcupwc"]
+
+[ext_resource type="Texture2D" uid="uid://lthgfou14u5y" path="res://assets/Weapons/Blade/Blade.png" id="1_bggqr"]
+[ext_resource type="Resource" uid="uid://cgmafrinwcw2i" path="res://resources/characters/MR/palettes/black.tres" id="2_fc5b3"]
+[ext_resource type="Texture2D" uid="uid://ddps1u5bhw5fe" path="res://assets/Weapons/Boots/Boot_1.png" id="3_inu86"]
+[ext_resource type="PackedScene" uid="uid://dcclv4wy77u2a" path="res://scenes/bullets/slash_bullet.tscn" id="4_i2a72"]
+[ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_lmsi5"]
+[ext_resource type="Texture2D" uid="uid://ddj8ij1m5ubiq" path="res://assets/human_heads/Zamatha.png" id="6_28ajm"]
+[ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_hxlhi"]
+[ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_lxkpg"]
+[ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_13mlp"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="10_m7e7m"]
+
+[sub_resource type="Resource" id="Resource_fu3nm"]
+script = ExtResource("10_m7e7m")
+stamina_boost = 1
+bullet_reach_boost = -1
+metadata/_custom_type_script = "uid://84qpp678qnu4"
+
+[resource]
+script = ExtResource("8_lxkpg")
+mon_name = "Zamatha"
+helmet = ExtResource("6_28ajm")
+body_palette = ExtResource("2_fc5b3")
+blade_sprite = ExtResource("1_bggqr")
+gun_sprite = ExtResource("5_lmsi5")
+boot_sprite = ExtResource("3_inu86")
+bullet_scene = ExtResource("4_i2a72")
+stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
+metadata/_custom_type_script = "uid://d4dsworwk7sp"

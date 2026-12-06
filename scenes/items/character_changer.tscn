@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://4vrxe5peygv3"]
+
+[ext_resource type="Script" uid="uid://bf4yf2oj38el2" path="res://scripts/Items/character_changer.gd" id="1_lbd6o"]
+[ext_resource type="Texture2D" uid="uid://crfjgixsh07b8" path="res://assets/human_heads/Grayce.png" id="2_bi3pc"]
+[ext_resource type="Resource" uid="uid://cf0utdmq3fm13" path="res://resources/humans/Grayce.tres" id="2_n2tq6"]
+[ext_resource type="Shader" uid="uid://qxcmc8e7feku" path="res://shaders/palette_swap.gdshader" id="3_n2tq6"]
+[ext_resource type="PackedScene" uid="uid://3lwoa7tsv1fj" path="res://scenes/items/itemUpDown.tscn" id="3_ymi1d"]
+[ext_resource type="Texture2D" uid="uid://ct02wdvhomi5h" path="res://scenes/palette_red_dark.png" id="4_ymi1d"]
+[ext_resource type="Texture2D" uid="uid://dqihm4npv0ydi" path="res://scenes/items/palette_dark_dark.png" id="5_760cb"]
+[ext_resource type="Texture2D" uid="uid://bbyue3exox5ud" path="res://assets/MR/BodyParts/MRNormalBase.png" id="6_dpuri"]
+[ext_resource type="FontFile" uid="uid://bcw8ds3wtqx7e" path="res://assets/fonts/hero-italic.ttf" id="8_n2tq6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l1ddd"]
+shader = ExtResource("3_n2tq6")
+shader_parameter/palette_from = ExtResource("4_ymi1d")
+shader_parameter/palette_to = ExtResource("5_760cb")
+shader_parameter/palette_size = 7
+shader_parameter/tolerance = 0.01
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6bff"]
+size = Vector2(16, 21)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ymi1d"]
+line_spacing = -1.0
+font = ExtResource("8_n2tq6")
+font_size = 9
+outline_size = 5
+outline_color = Color(0.41062272, 0.41062272, 0.41062272, 1)
+
+[node name="CharacterChanger" type="Node2D" unique_id=1765233998]
+script = ExtResource("1_lbd6o")
+character = ExtResource("2_n2tq6")
+
+[node name="ItemUpDown" parent="." unique_id=329888079 instance=ExtResource("3_ymi1d")]
+
+[node name="Sprite" type="Node2D" parent="." unique_id=966931701]
+
+[node name="Head" type="Sprite2D" parent="Sprite" unique_id=1515972221]
+clip_children = 2
+position = Vector2(0, -5)
+texture = ExtResource("2_bi3pc")
+hframes = 4
+frame = 1
+
+[node name="color" type="ColorRect" parent="Sprite/Head" unique_id=442149128]
+clip_contents = true
+offset_left = -20.0
+offset_top = -14.0
+offset_right = 20.0
+offset_bottom = 26.0
+
+[node name="Body" type="Sprite2D" parent="Sprite" unique_id=1449251291]
+clip_children = 2
+material = SubResource("ShaderMaterial_l1ddd")
+texture = ExtResource("6_dpuri")
+hframes = 4
+vframes = 5
+frame = 1
+
+[node name="color" type="ColorRect" parent="Sprite/Body" unique_id=2042382554]
+clip_contents = true
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1614407564]
+collision_layer = 64
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=260598404]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_u6bff")
+debug_color = Color(0, 1, 0, 0.41960785)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1717290368]
+position = Vector2(0, 6)
+amount = 16
+emission_shape = 1
+emission_sphere_radius = 10.0
+gravity = Vector2(0, -64)
+scale_amount_max = 2.0
+color = Color(0.5370987, 1, 1, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1951194740]
+offset_left = -31.0
+offset_top = 12.0
+offset_right = 33.0
+offset_bottom = 35.0
+label_settings = SubResource("LabelSettings_ymi1d")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

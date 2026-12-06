@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Equipment" format=3 uid="uid://clo7ltxmda5"]
+
+[ext_resource type="Texture2D" uid="uid://lthgfou14u5y" path="res://assets/Weapons/Blade/Blade.png" id="1_148de"]
+[ext_resource type="Resource" uid="uid://cgmafrinwcw2i" path="res://resources/characters/MR/palettes/black.tres" id="2_gnd2l"]
+[ext_resource type="Texture2D" uid="uid://ddps1u5bhw5fe" path="res://assets/Weapons/Boots/Boot_1.png" id="3_trfj8"]
+[ext_resource type="PackedScene" uid="uid://dcclv4wy77u2a" path="res://scenes/bullets/slash_bullet.tscn" id="4_dhkhh"]
+[ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_mgtss"]
+[ext_resource type="Texture2D" uid="uid://5jk41x36b6dy" path="res://assets/human_heads/Leoh.png" id="6_8u6b1"]
+[ext_resource type="AudioStream" uid="uid://bs6u0275h8oso" path="res://assets/audio/slash.mp3" id="7_ewrtg"]
+[ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_1ggen"]
+[ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_20468"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="10_lfhdk"]
+
+[sub_resource type="Resource" id="Resource_fu3nm"]
+script = ExtResource("10_lfhdk")
+bullet_speed_boost = -1
+bullet_reach_boost = 1
+metadata/_custom_type_script = "uid://84qpp678qnu4"
+
+[resource]
+script = ExtResource("8_1ggen")
+mon_name = "Leoh"
+helmet = ExtResource("6_8u6b1")
+body_palette = ExtResource("2_gnd2l")
+blade_sprite = ExtResource("1_148de")
+gun_sprite = ExtResource("5_mgtss")
+boot_sprite = ExtResource("3_trfj8")
+bullet_scene = ExtResource("4_dhkhh")
+stat_boost = SubResource("Resource_fu3nm")
+mon_max_level = 0
+metadata/_custom_type_script = "uid://d4dsworwk7sp"

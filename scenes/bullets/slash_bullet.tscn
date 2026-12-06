@@ -13,8 +13,9 @@ metadata/_custom_type_script = "uid://doj80p0chh8d7"
 radius = 5.0
 height = 24.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoqba"]
-size = Vector2(24, 9)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qpmt"]
+radius = 3.25
+height = 6.5
 
 [sub_resource type="Animation" id="Animation_qncy5"]
 resource_name = "0"
@@ -480,7 +481,7 @@ debug_color = Color(1, 0, 0, 0.42000002)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=534475717]
 position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_eoqba")
+shape = SubResource("CapsuleShape2D_0qpmt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1424104363]
 libraries/ = SubResource("AnimationLibrary_in4mv")

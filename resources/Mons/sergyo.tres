@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://84qpp678qnu4"
 
 [resource]
 script = ExtResource("5_3kexq")
+mon_name = "Sergyo"
 helmet = ExtResource("3_jodva")
 body_palette = ExtResource("1_cje87")
 blade_sprite = ExtResource("1_ccilu")

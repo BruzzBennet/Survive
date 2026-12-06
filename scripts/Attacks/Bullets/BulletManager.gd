@@ -31,8 +31,9 @@ func setup(bullet:Equipment,suit:Equipment,weapon_is:String,melee_shot:String,sp
 	weapon_type=weapon_is
 	var suit_boost=suit.stat_boost
 	var weapon_boost=bullet.stat_boost
-	var new_durability = durability + weapon_boost.bullet_power_boost + suit_boost.bullet_power_boost
-	var new_speed = weapon_boost.bullet_speed_boost+suit_boost.bullet_speed_boost
+	var base=GLOBAL.current_character()
+	var new_durability = durability + weapon_boost.bullet_power_boost + suit_boost.bullet_power_boost + base.bullet_power_boost
+	var new_speed = weapon_boost.bullet_speed_boost+suit_boost.bullet_speed_boost + base.bullet_speed_boost
 	match weapon_type:
 		"blade":
 			new_durability+=1
@@ -40,7 +41,7 @@ func setup(bullet:Equipment,suit:Equipment,weapon_is:String,melee_shot:String,sp
 			new_speed+=1
 	durability = max(new_durability,1)
 	speed+=(base_speed/3)*(new_speed)
-	time_on_field+=(time_on_field/3)*(weapon_boost.bullet_reach_boost+suit_boost.bullet_reach_boost)
+	time_on_field+=(time_on_field/3)*(weapon_boost.bullet_reach_boost+suit_boost.bullet_reach_boost+base.bullet_reach_boost)
 	bullet_scene = weapon.bullet_scene
 	weapon_effect=weapon.effect_added
 	suit_effect=suit.effect_added

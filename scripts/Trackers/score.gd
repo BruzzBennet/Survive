@@ -135,16 +135,16 @@ func load_data():
 		else:
 			print("Missing Equipment file: ", path)
 
-	print("GLOBAL deck: "+str(GLOBAL.deck))
-	# GLOBAL.deck=current_deck
-	print("|current deck: "+str(current_deck))
+	# print("GLOBAL deck: "+str(GLOBAL.deck))
+	# # GLOBAL.deck=current_deck
+	# print("|current deck: "+str(current_deck))
 
 	for i in range(3):
 		if current_deck[i]!=null:
 			GLOBAL.deck.append(current_deck[i])
 		else:
 			break
-	print("|GLOBAL deck: "+str(GLOBAL.deck))
+	# print("|GLOBAL deck: "+str(GLOBAL.deck))
 
 func save_mon(mon: Equipment):
 	for i in range(max_saved_mons):
