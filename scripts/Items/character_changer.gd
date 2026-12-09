@@ -43,14 +43,26 @@ func ifplus(value:int):
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player_Unit:
 		var base_suit=GLOBAL.base_suit
+		var base_weapon=GLOBAL.base_weapon
 		GLOBAL.base_suit=character
+		GLOBAL.base_weapon=character
+		if GLOBAL.weapon == base_weapon:
+			GLOBAL.weapon=GLOBAL.base_weapon
 		if GLOBAL.suit==base_suit:
 			body.equip_suit(character)		
 		body.stats_setup()
 		get_tree().current_scene.get_node("HenshinMenu").show_details(true)
-		body.global_position=get_parent().get_node("Door").global_position
+		var this_world=get_parent().get_parent().get_parent()
+		body.global_position=this_world.get_node("Door").global_position
 		PLAYSFX.equip()
 		body.explode_fx()
 		set_character(base_suit)
+
+		# print("------------CHANGE CHARACTER--------------")
+		# print("Base Suit: "+str(GLOBAL.base_suit))
+		# print("| Weapon: "+str(GLOBAL.suit))
+		# print("Base Weapon: "+str(GLOBAL.base_weapon))
+		# print("| Weapon: "+str(GLOBAL.weapon))
+
 		# print("base suit: "+str(GLOBAL.base_suit))
 		# print("suit: "+str(GLOBAL.suit))

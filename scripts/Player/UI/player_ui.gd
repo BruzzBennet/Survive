@@ -41,7 +41,7 @@ func set_suit(item:Equipment=null):
 		GLOBAL.suit=GLOBAL.base_suit
 	
 func set_weapon(item:Equipment=null):
-	if item and item != GLOBAL.base_weapon:
+	if item and item not in [GLOBAL.base_weapon,GLOBAL.base_suit]:
 		$CardBase2.visible=true
 		GLOBAL.weapon=item
 		$CardBase2.setup(GLOBAL.weapon)
@@ -120,7 +120,7 @@ func reduce_ammo(times: float = 1):
 
 func set_ammo(_current_ammo):
 	var weapon_card=get_node("CardBase2")
-	if not weapon_card.item_summoned in [GLOBAL.base_weapon,null]:
+	if not weapon_card.item_summoned in [GLOBAL.base_suit,GLOBAL.base_weapon,null]:
 		weapon_card.update_ammo()
 	
 func suit_ammo_setup(weapon: Equipment):
@@ -130,7 +130,7 @@ func suit_ammo_setup(weapon: Equipment):
 	
 func set_ammo_suit():
 	var weapon_card=get_node("CardBase")
-	if not weapon_card.item_summoned in [GLOBAL.base_weapon,null]:
+	if not weapon_card.item_summoned in [GLOBAL.base_suit,GLOBAL.base_weapon,null]:
 		weapon_card.update_ammo()
 
 func reduce_ammo_suit(times: float = 1):

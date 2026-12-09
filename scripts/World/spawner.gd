@@ -45,6 +45,12 @@ func spawn_player(_first_time=false):
 	player.position = global_position
 	player.equip(GLOBAL.suit,GLOBAL.weapon)
 
+	# print("------------SPAWN--------------")
+	# print("Base Suit: "+str(GLOBAL.base_suit))
+	# print("| Weapon: "+str(GLOBAL.suit))
+	# print("Base Weapon: "+str(GLOBAL.base_weapon))
+	# print("| Weapon: "+str(GLOBAL.weapon))
+
 
 func spawn_item() -> void:
 	var item_or_mon = randi_range(0,1)

@@ -58,9 +58,9 @@ func equip(this_suit:Equipment=suit,this_weapon:Equipment=weapon):
 	$BulletManager.setup(this_weapon,this_suit,weapon_type,melee_shot_pattern,shot_pattern)
 	stats_setup(this_suit,this_weapon)
 
-func stats_setup(this_suit:Equipment=suit,this_weapon:Equipment=weapon):
-	var suit_boost=this_suit.stat_boost
-	var weapon_boost=this_weapon.stat_boost
+func stats_setup(_this_suit:Equipment=suit,_this_weapon:Equipment=weapon):
+	var suit_boost=GLOBAL.show_stats_of(GLOBAL.suit)
+	var weapon_boost=GLOBAL.show_stats_of(GLOBAL.weapon)
 	var base=GLOBAL.current_character()
 	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost+base.bullet_speed_boost)
 	if weapon_is == type.boot:

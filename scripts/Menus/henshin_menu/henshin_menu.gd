@@ -71,9 +71,9 @@ func overall_level():
 	var weapon_level=0
 	var suit=GLOBAL.suit
 	var weapon=GLOBAL.weapon
-	if suit!=GLOBAL.base_suit:
+	if suit not in [GLOBAL.base_weapon,GLOBAL.base_suit]:
 		suit_level=suit.mon_level
-	if weapon!=GLOBAL.base_weapon:
+	if weapon not in [GLOBAL.base_weapon,GLOBAL.base_suit]:
 		weapon_level=weapon.mon_level
 	var total_level=1+suit_level+weapon_level
 	return str(total_level)
@@ -83,8 +83,8 @@ func global_stat_showcase():
 		debuffs=""
 		var desc=""
 		var this_desc=""
-		var suit=GLOBAL.suit.stat_boost
-		var weapon=GLOBAL.weapon.stat_boost
+		var suit=GLOBAL.show_stats_of(GLOBAL.suit)
+		var weapon=GLOBAL.show_stats_of(GLOBAL.weapon)
 		var base=GLOBAL.current_character()
 		var bullet_speed_boost=weapon.bullet_speed_boost+suit.bullet_speed_boost+base.bullet_speed_boost
 		var stamina_boost=weapon.stamina_boost+suit.stamina_boost+base.stamina_boost
@@ -361,6 +361,7 @@ func equip_weapon(button,non_global:=true,redo:=true):
 	match GLOBAL.player_type:
 		GLOBAL.base_player_type:
 			if equipment==GLOBAL.base_suit:
+				equipment=GLOBAL.base_weapon
 				reset_weapon=true
 				ui.set_weapon()
 			else:
@@ -370,12 +371,14 @@ func equip_weapon(button,non_global:=true,redo:=true):
 		GLOBAL.player_type2:
 			if GLOBAL.weapon == equipment:
 				# reset_weapon=true
-				unequip_weapon(body,GLOBAL.base_suit)
+				unequip_weapon(body,GLOBAL.base_weapon)
 			else:
 				if equipment==GLOBAL.base_suit:
 					reset_weapon=true
-					unequip_weapon(body,GLOBAL.base_suit)
+					unequip_weapon(body,GLOBAL.base_weapon)
 				else:
+					if equipment==GLOBAL.base_suit:
+						equipment=GLOBAL.base_weapon
 					ui.set_weapon(equipment)
 					body.equip(GLOBAL.suit,equipment)
 					henshin(body)

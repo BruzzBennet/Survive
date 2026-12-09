@@ -28,6 +28,7 @@ outline_size = 5
 outline_color = Color(0.41062272, 0.41062272, 0.41062272, 1)
 
 [node name="CharacterChanger" type="Node2D" unique_id=1765233998]
+position = Vector2(-1, 0)
 script = ExtResource("1_lbd6o")
 character = ExtResource("2_n2tq6")
 

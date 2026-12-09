@@ -102,7 +102,7 @@ func set_suit(item:Equipment=null):
 		$Panel/Card1/CardBase.setup(GLOBAL.suit)
 	else:
 		$Panel/Card1/CardBase.visible=false
-		GLOBAL.suit=base_weapon
+		GLOBAL.suit=base_suit
 	
 func set_weapon(item:Equipment=null):
 	if item:
@@ -286,7 +286,7 @@ func equip_suit(button):
 	if GLOBAL.suit != item:	
 		equipment = item
 		henshin(body)
-		if item==GLOBAL.base_weapon:
+		if item==GLOBAL.base_suit:
 			set_suit()
 		else:
 			set_suit(equipment)
@@ -332,7 +332,7 @@ func equip_weapon(button):
 				do_it=false
 			else:
 				if equipment==GLOBAL.base_suit:
-					unequip_weapon(body,GLOBAL.base_suit)
+					unequip_weapon(body,GLOBAL.base_weapon)
 				else:
 					set_weapon(equipment)
 					body.equip(GLOBAL.suit,equipment)

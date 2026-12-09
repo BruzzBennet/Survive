@@ -57,10 +57,15 @@ var deck: Array[Equipment]
 var deck_size:= 3
 
 func current_character():
-	if base_suit not in [weapon,suit]:
+	# if base_suit not in [weapon,suit]:
 		return base_suit.stat_boost
-	else:
+	# else:
+	# 	return Stat_Boost.new()
+
+func show_stats_of(equipment:Equipment):
+	if equipment in [base_suit, base_weapon]:
 		return Stat_Boost.new()
+	return equipment.stat_boost
 
 func add_card(card:Equipment):
 	if deck.size() < deck_size:
@@ -109,4 +114,28 @@ var mimin=[
 	preload("res://scenes/enemies/miminzombie.tscn"),
 	preload("res://scenes/enemies/miminflyer.tscn"),
 	preload("res://scenes/enemies/mimintank.tscn")
+]
+
+var human=[
+	preload("res://resources/humans/Grayce.tres"),
+	preload("res://resources/humans/Zamuel.tres"),
+	preload("res://resources/humans/Aphis.tres"),
+	preload("res://resources/humans/Lyanne.tres"),
+	preload("res://resources/humans/Zalma.tres"),
+	preload("res://resources/humans/Aryth.tres"),
+	preload("res://resources/humans/Lyan.tres"),
+	preload("res://resources/humans/Bowry.tres"),
+	preload("res://resources/humans/Lexann.tres"),
+	preload("res://resources/humans/Eslie.tres"),
+	preload("res://resources/humans/Bryden.tres"),
+	preload("res://resources/humans/Zamantha.tres"),
+	preload("res://resources/humans/Zamatha.tres"),
+	preload("res://resources/humans/Daviel.tres"),
+	preload("res://resources/humans/Valila.tres"),
+	preload("res://resources/humans/Leoh.tres"),
+	preload("res://resources/humans/Trey.tres"),
+	preload("res://resources/humans/Flix.tres"),
+	preload("res://resources/humans/Lexann.tres"),
+	preload("res://resources/humans/Lya.tres"),
+	preload("res://resources/humans/Tati.tres")
 ]
