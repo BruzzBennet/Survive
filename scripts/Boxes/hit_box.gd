@@ -6,6 +6,8 @@ var fx = preload("res://scenes/hurtParticles.tscn")
 
 func _on_area_entered(body):
 	if body is HurtBox_Component: 
+		# print("Dealt: "+str(get_parent()))
+		# print("Received: "+str(body.get_parent()))
 		body.damage(attack)
 	if body is InvincibleBox_Component:
 		PLAYSFX.parried()

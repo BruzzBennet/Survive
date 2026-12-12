@@ -169,6 +169,7 @@ func knockback(attack: Variant):
 func damage(attack: Attack) -> void:
 	if !is_hurt and !is_invincible:
 		if takes_damage_from == attack.source:
+			# print("-------------------DAMAGED--------------")
 			var base_value = max_health
 			var damage_done=ceil(base_value*(1/(1+defense)))
 			

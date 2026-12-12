@@ -36,20 +36,19 @@ func enemy_died(enemy):
 	if enemies.is_empty():
 		rng_map.call_deferred("next_level")
 
-func spawn_player(_first_time=false):
-	get_tree().current_scene.add_child(player_ui)
-	player_ui.position=Vector2(0,0)
+func spawn_player():
+	var player=GLOBAL.player
+	if !player:
+		get_tree().current_scene.add_child(player_ui)
+		player_ui.global_position=Vector2(0,0)
 
-	var player = spawn_this_player.instantiate()
-	get_tree().current_scene.add_child(player)
-	player.position = global_position
+		player = spawn_this_player.instantiate()
+		get_tree().current_scene.add_child(player)
+		GLOBAL.player=player
+	
+	player.global_position = global_position
 	player.equip(GLOBAL.suit,GLOBAL.weapon)
-
-	# print("------------SPAWN--------------")
-	# print("Base Suit: "+str(GLOBAL.base_suit))
-	# print("| Weapon: "+str(GLOBAL.suit))
-	# print("Base Weapon: "+str(GLOBAL.base_weapon))
-	# print("| Weapon: "+str(GLOBAL.weapon))
+	GLOBAL.remove_dropped_cards()
 
 
 func spawn_item() -> void:
@@ -66,5 +65,6 @@ func spawn_item() -> void:
 func spawn_zoo() -> void:
 	var spawn_this_enemy=zoo[randi_range(0, zoo.size() - 1)]
 	var item=spawn_this_enemy.instantiate()
-	get_tree().current_scene.add_child(item)
+	# get_tree().current_scene.add_child(item)
+	get_parent().add_child(item)
 	item.global_position = global_position

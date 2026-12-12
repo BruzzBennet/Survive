@@ -5,9 +5,10 @@ var card=preload("res://scenes/items/Mon_card_item.tscn")
 @onready var card_saver = $CardSaver
 
 func _ready() -> void:
+	GLOBAL.this_level="res://resources/levels/mon_saver.tres"
 	BGM.playMenuMusic()
-	match GLOBAL.last_scene:
-		"res://scenes/worlds/character_changer_world.tscn":
+	match GLOBAL.last_level:
+		"res://resources/levels/character_changer_1.tres":
 			$PlayerSpawn.global_position=Vector2(576,64)
 	$PlayerSpawn.spawn_player()
 	block_new_saves()
@@ -50,3 +51,15 @@ func create_card(mon:Equipment,index_num:int):
 	mon_card.view_ammo=true
 	mon_card.saved_index=index_num
 	return mon_card
+
+func change_level_to(body,this_level:String):
+	if body is Player_Unit:
+		GLOBAL.last_level=GLOBAL.this_level
+		var tree=get_tree().current_scene
+		tree.change_level(load(this_level))	
+
+func _on_cc_1_body_entered(body: Node2D) -> void:
+	change_level_to(body,"res://resources/levels/character_changer_1.tres")
+
+func _on_main_body_entered(body: Node2D) -> void:
+	change_level_to(body,"res://resources/levels/tutorial.tres")

@@ -33,7 +33,10 @@ var weapon_item
 var suit_item
 var music_on:=true
 var sfx_on:=true
-var last_scene=null
+var last_level=null
+var this_level="res://resources/levels/tutorial.tres"
+var player=null
+var dropped_cards=[]
 
 func mute_music():
 	var bus_index = AudioServer.get_bus_index("Music")
@@ -57,10 +60,7 @@ var deck: Array[Equipment]
 var deck_size:= 3
 
 func current_character():
-	# if base_suit not in [weapon,suit]:
 		return base_suit.stat_boost
-	# else:
-	# 	return Stat_Boost.new()
 
 func show_stats_of(equipment:Equipment):
 	if equipment in [base_suit, base_weapon]:
@@ -71,6 +71,12 @@ func add_card(card:Equipment):
 	if deck.size() < deck_size:
 		deck.append(card)
 		SCORE.save_deck()
+
+func remove_dropped_cards():
+	if dropped_cards.size()>0:
+		for i in dropped_cards:
+			i.queue_free()
+		dropped_cards.clear()
 
 func restart():
 	SCORE.heal_mons()
@@ -87,8 +93,7 @@ func restart():
 	ammo = base_ammo
 	current_level= 0
 	about_to_henshin=false
-	last_scene=null
-	# deck = []
+	last_level=null
 
 
 var items=[
@@ -135,7 +140,6 @@ var human=[
 	preload("res://resources/humans/Leoh.tres"),
 	preload("res://resources/humans/Trey.tres"),
 	preload("res://resources/humans/Flix.tres"),
-	preload("res://resources/humans/Lexann.tres"),
 	preload("res://resources/humans/Lya.tres"),
 	preload("res://resources/humans/Tati.tres")
 ]

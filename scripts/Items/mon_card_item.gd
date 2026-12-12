@@ -6,6 +6,7 @@ class_name MonCard
 var view_ammo:=false
 var saved_index: int = -1
 var mon_pod:=false
+var buff_values=[]
 
 func _ready() -> void:
 	if duplicated:
@@ -36,7 +37,7 @@ func set_color(color):
 	sb.bg_color=color
 
 func build_w_Mon(this_one_item: Equipment):
-	if get_tree().current_scene.scene_file_path == "res://scenes/worlds/mon_poc_world.tscn":
+	if GLOBAL.this_level=="res://resources/levels/mon_saver.tres":
 		mon_pod=true
 
 	if this_one_item.mon_sprite:
@@ -53,32 +54,51 @@ func description(item_name:String, desc:String):
 
 func stat_shwocase(equipment:Stat_Boost):
 		var desc=""
-		if mon_pod:
-			if equipment.bullet_speed_boost!=0:
-				desc+="SPD " + ifplus(equipment.bullet_speed_boost) + ". "
-			if equipment.stamina_boost!=0:
-				desc+="AMO " + ifplus(equipment.stamina_boost) + ". "
-			if equipment.bullet_power_boost!=0:
-				desc+="PRC " + ifplus(equipment.bullet_power_boost) + ". "
-			if equipment.bullet_reach_boost!=0:
-				desc+="RCH " + ifplus(equipment.bullet_reach_boost) + ". "
-			if equipment.defense_boost!=0:
-				desc+="DEF  " + ifplus(equipment.defense_boost) + ". "
+		var boost_name=""
+		if equipment.bullet_speed_boost!=0:
+			boost_name=buff_name("Bullet_Speed ","SPD ")
+			desc=boost_name + ifplus(equipment.bullet_speed_boost) + ". "
+			order_buff(equipment.bullet_speed_boost,desc)
+		if equipment.stamina_boost!=0:
+			boost_name=buff_name("Ammo ","AMO ")
+			desc=boost_name + ifplus(equipment.stamina_boost) + ". "
+			order_buff(equipment.stamina_boost,desc)
+		if equipment.bullet_power_boost!=0:
+			boost_name=buff_name("Bullet Pierce ","PRC ")
+			desc=boost_name + ifplus(equipment.bullet_power_boost) + ". "
+			order_buff(equipment.bullet_power_boost,desc)
+		if equipment.bullet_reach_boost!=0:
+			boost_name=buff_name("Bullet Reach ","RCH ")
+			desc=boost_name + ifplus(equipment.bullet_reach_boost) + ". "
+			order_buff(equipment.bullet_reach_boost,desc)
+		if equipment.defense_boost!=0:
+			boost_name=buff_name("Defense ","DEF ")
+			desc=boost_name + ifplus(equipment.defense_boost) + ". "
+			order_buff(equipment.defense_boost,desc)
+		if buff_desc() == "":
+			return buff_desc()
 		else:
-			if equipment.bullet_speed_boost!=0:
-				desc+="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
-			if equipment.stamina_boost!=0:
-				desc+="Ammo " + ifplus(equipment.stamina_boost) + ". "
-			if equipment.bullet_power_boost!=0:
-				desc+="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
-			if equipment.bullet_reach_boost!=0:
-				desc+="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "
-			if equipment.defense_boost!=0:
-				desc+="Defense  " + ifplus(equipment.defense_boost) + ". "
-		if desc == "":
-			return desc
-		else:
-			return desc + "\n"
+			return buff_desc() + "\n"
+
+func order_buff(value:int, desc:String):
+	var boost={
+		"value":value,
+		"desc":desc
+	}
+	buff_values.append(boost)
+	buff_values.sort_custom(func(a,b): return a["value"] > b["value"])
+
+func buff_desc():
+	var desc=""
+	for i in buff_values:
+		desc+=str(i.desc)
+	return desc
+
+func buff_name(normal_name:String,boost_name:String):
+	var this_name = normal_name
+	if mon_pod:
+		this_name=boost_name
+	return this_name
 
 func ifplus(value:int):
 	if value>0:

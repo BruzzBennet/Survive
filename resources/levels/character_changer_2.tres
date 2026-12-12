@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="level" format=3 uid="uid://o8wsyyi2ofig"]
+
+[ext_resource type="PackedScene" uid="uid://8sc5m0utbvp5" path="res://assets/maps/character_changer_1.tscn" id="1_rpy50"]
+[ext_resource type="Script" uid="uid://pks0tfm1bus5" path="res://scripts/World/Resources/world_resource.gd" id="2_jop3j"]
+
+[resource]
+script = ExtResource("2_jop3j")
+map_layout = ExtResource("1_rpy50")
+metadata/_custom_type_script = "uid://pks0tfm1bus5"

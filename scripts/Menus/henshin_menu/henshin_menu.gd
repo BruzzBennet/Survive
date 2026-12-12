@@ -12,8 +12,7 @@ var consume: PackedScene = preload("res://scenes/DiedExplosion.tscn")
 var suit_stat_boost=GLOBAL.suit.stat_boost
 var weapon_stat_boost=GLOBAL.weapon.stat_boost
 var unequip:=false
-var buffs:=""
-var debuffs:=""
+var buff_values:=[]
 # var total_level:=0
 
 func _ready() -> void:
@@ -79,8 +78,7 @@ func overall_level():
 	return str(total_level)
 
 func global_stat_showcase():
-		buffs=""
-		debuffs=""
+		reset_buff_list()
 		var desc=""
 		var this_desc=""
 		var suit=GLOBAL.show_stats_of(GLOBAL.suit)
@@ -119,15 +117,27 @@ func global_stat_showcase():
 			desc+=GLOBAL.suit.equipment_description + "\n"
 		if GLOBAL.weapon.equipment_description:
 			desc+=GLOBAL.weapon.equipment_description + "\n"
-		if buffs=="" and debuffs=="" and desc=="":
+		if buff_desc()=="" and desc=="":
 			return "(NO Stat Boosts)"
-		return buffs+debuffs+"\n"+desc
+		return buff_desc()+"\n"+desc
+
+func reset_buff_list():
+	buff_values=[]
 
 func order_buff(value:int, desc:String):
-	if value>0:
-		buffs+=desc
-	elif value<0:
-		debuffs+=desc
+	var boost={
+		"value":value,
+		"desc":desc
+	}
+	buff_values.append(boost)
+	buff_values.sort_custom(func(a,b): return a["value"] > b["value"])
+
+func buff_desc():
+	var desc=""
+	for i in buff_values:
+		desc+=str(i.desc)
+	return desc
+		
 
 func _physics_process(_delta: float):
 	if !get_tree().paused:
@@ -237,6 +247,7 @@ func drop_card(item_dropped:Equipment):
 	card_drop.global_position=new_position
 	get_tree().current_scene.add_child(card_drop)
 	tween_drop(card_drop,new_position)
+	GLOBAL.dropped_cards.append(card_drop)
 
 func tween_drop(node:Node,dist:Vector2):
 	var duration=0.25
@@ -271,8 +282,7 @@ func stat_info(item:Equipment):
 	description(item.mon_name,desc,item.mon_level,item.mon_max_level)
 
 func stat_shwocase(equipment:Stat_Boost):
-		buffs=""
-		debuffs=""
+		reset_buff_list()
 		var desc=""
 		if equipment.bullet_speed_boost!=0:
 			desc="Bullet Speed " + ifplus(equipment.bullet_speed_boost) + ". "
@@ -289,10 +299,10 @@ func stat_shwocase(equipment:Stat_Boost):
 		if equipment.defense_boost!=0:
 			desc="Defense " + ifplus(equipment.defense_boost) + ". "
 			order_buff(equipment.defense_boost,desc)
-		if buffs == "" and debuffs=="":
+		if buff_desc() == "":
 			return ""
 		else:
-			return buffs + debuffs + "\n"
+			return buff_desc() + "\n"
 
 func ifplus(value:int):
 	if value>0:
@@ -402,6 +412,7 @@ func switch_weapon(weapon,body,type):
 	this_player.equip(GLOBAL.suit,weapon)
 	GLOBAL.weapon=weapon
 	GLOBAL.player_type=player_scene
+	GLOBAL.player=this_player
 	show_details(true)
 	
 
