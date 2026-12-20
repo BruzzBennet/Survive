@@ -7,13 +7,12 @@ var view_ammo:=false
 var saved_index: int = -1
 var mon_pod:=false
 var buff_values=[]
+var item_type=""
 
 func _ready() -> void:
 	if duplicated:
 		new_item(item)
 	build_w_Mon(item)
-	if view_ammo:
-		show_ammo(item)
 		
 func show_ammo(equipment:Equipment):
 	var ammo=$Ammo
@@ -46,6 +45,8 @@ func build_w_Mon(this_one_item: Equipment):
 	var this_name=this_one_item.mon_name
 	if mon_pod:
 		this_name+= "\nLevel " +  str(this_one_item.mon_level) + "/" + str(this_one_item.mon_max_level)
+
+	assign_type(this_one_item)
 	
 	description(this_name,stat_shwocase(this_one_item.stat_boost)+this_one_item.equipment_description)
 
@@ -53,32 +54,34 @@ func description(item_name:String, desc:String):
 	$PanelContainer/Label.text=item_name + ":\n" + desc
 
 func stat_shwocase(equipment:Stat_Boost):
-		var desc=""
 		var boost_name=""
-		if equipment.bullet_speed_boost!=0:
-			boost_name=buff_name("Bullet_Speed ","SPD ")
-			desc=boost_name + ifplus(equipment.bullet_speed_boost) + ". "
-			order_buff(equipment.bullet_speed_boost,desc)
-		if equipment.stamina_boost!=0:
+		if equipment.bullet_speed_boost!=0 or item_type=="boot":
+			boost_name=buff_name("Bullet Speed ","SPD ")
+			get_stat_desc(boost_name,equipment.bullet_speed_boost,"boot")
+		if equipment.stamina_boost!=0 or item_type=="arm":
 			boost_name=buff_name("Ammo ","AMO ")
-			desc=boost_name + ifplus(equipment.stamina_boost) + ". "
-			order_buff(equipment.stamina_boost,desc)
-		if equipment.bullet_power_boost!=0:
+			get_stat_desc(boost_name,equipment.stamina_boost,"arm")
+		if equipment.bullet_power_boost!=0 or item_type=="blade":
 			boost_name=buff_name("Bullet Pierce ","PRC ")
-			desc=boost_name + ifplus(equipment.bullet_power_boost) + ". "
-			order_buff(equipment.bullet_power_boost,desc)
-		if equipment.bullet_reach_boost!=0:
+			get_stat_desc(boost_name,equipment.bullet_power_boost,"blade")
+		if equipment.bullet_reach_boost!=0 or item_type=="gun":
 			boost_name=buff_name("Bullet Reach ","RCH ")
-			desc=boost_name + ifplus(equipment.bullet_reach_boost) + ". "
-			order_buff(equipment.bullet_reach_boost,desc)
+			get_stat_desc(boost_name,equipment.bullet_reach_boost,"gun")
 		if equipment.defense_boost!=0:
 			boost_name=buff_name("Defense ","DEF ")
-			desc=boost_name + ifplus(equipment.defense_boost) + ". "
-			order_buff(equipment.defense_boost,desc)
+			get_stat_desc(boost_name,equipment.defense_boost)
 		if buff_desc() == "":
 			return buff_desc()
 		else:
 			return buff_desc() + "\n"
+
+func get_stat_desc(stat_name:String, stat_value:int, boost_weapon:String=" "):
+	if item_type==boost_weapon:
+		stat_value+=1
+	var desc=stat_name + ifplus(stat_value) + ". "
+	order_buff(stat_value,desc)
+
+
 
 func order_buff(value:int, desc:String):
 	var boost={
@@ -109,25 +112,42 @@ func ifplus(value:int):
 func new_item(this_one_item: Equipment):
 	item=this_one_item.duplicate()
 
-func item_icon_is(this_one_item: Item):
-	var item_type: String
+func assign_type(this_one_item: Equipment):
+	item_type=get_type(this_one_item)
 	var item_type_icon: String
-	match this_one_item.item_is:
-		this_one_item.item_type.normal_item:
-			item_type="item"
-		this_one_item.item_type.weapon:
-			match this_one_item.weapon.weapon_type:
-				Weapon.type.boot:
-					item_type="boot"
-				Weapon.type.gun:
-					item_type="gun"
-				Weapon.type.blade:
-					item_type="blade"
-		this_one_item.item_type.suit:
-			item_type="suit"
-	if item_type!="item":
+	if item_type!="":
+		match item_type:
+			"blade":
+				this_one_item.equipment_type=Equipment.type.blade
+			"gun":
+				this_one_item.equipment_type=Equipment.type.gun
+			"boot":
+				this_one_item.equipment_type=Equipment.type.boot
+			"suit":
+				this_one_item.equipment_type=Equipment.type.suit
+			"arm":
+				this_one_item.equipment_type=Equipment.type.arm
 		item_type_icon = "res://assets/cards/icons/"+item_type+".png"
 		$CardNode/Type.texture=load(item_type_icon)
+
+func get_type(this_item:Equipment):
+	var equipment_available=[]
+	if this_item.helmet:
+		equipment_available.append("suit")
+	if this_item.blade_sprite:
+		equipment_available.append("blade")
+	if this_item.gun_sprite:
+		equipment_available.append("gun")
+	if this_item.boot_sprite:
+		equipment_available.append("boot")
+	if this_item.arm_sprite:
+		equipment_available.append("arm")
+
+	if equipment_available.size() > 0:
+		return equipment_available.pick_random()
+	else:
+		return "none"
+
 
 func _on_area_2d_body_entered(body) -> void:
 	if body is Player_Unit:

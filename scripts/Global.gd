@@ -75,7 +75,8 @@ func add_card(card:Equipment):
 func remove_dropped_cards():
 	if dropped_cards.size()>0:
 		for i in dropped_cards:
-			i.queue_free()
+			if is_instance_valid(i):
+				i.queue_free()
 		dropped_cards.clear()
 
 func restart():

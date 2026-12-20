@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dcqheu0e5s5ul" path="res://scenes/maps/LazyMap.tscn" id="3_hj517"]
 [ext_resource type="Texture2D" uid="uid://djyfobi8to0tr" path="res://assets/Tiles/TilesS.png" id="4_qc8te"]
 [ext_resource type="PackedScene" uid="uid://cgrehgbf0gsnv" path="res://scenes/boxes/summon_spot.tscn" id="5_hu8wq"]
-[ext_resource type="PackedScene" uid="uid://b5eo7drwgt8f4" path="res://scenes/enemies/Mimin.tscn" id="6_2ut4g"]
+[ext_resource type="PackedScene" uid="uid://b5eo7drwgt8f4" path="res://scenes/enemies/mimin.tscn" id="6_2ut4g"]
 [ext_resource type="LabelSettings" uid="uid://bh3l7510kasd5" path="res://instruction_letter_theme.tres" id="6_cqkck"]
 [ext_resource type="PackedScene" uid="uid://bbn06r1cdptgw" path="res://assets/maps/choose_between_3.tscn" id="7_hj517"]
 [ext_resource type="PackedScene" uid="uid://d3ttm1t3l0su0" path="res://scenes/items/Mon_card_item.tscn" id="8_qc8te"]

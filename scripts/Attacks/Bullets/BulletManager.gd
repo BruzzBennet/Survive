@@ -107,8 +107,16 @@ func shot_pattern(pos,dir,shoot_pattern,shot_is:String):
 			return tri_shot(pos,dir,shot_is,0.75)
 		"c_shot_triple":
 			return await c_shot_triple(pos,dir,shot_is,1.0)
+		"c_shot_triple_medium":
+			return await c_shot_triple(pos,dir,shot_is,0.75)
+		"c_shot_triple_short":
+			return await c_shot_triple(pos,dir,shot_is,0.5)
 		"c_shot_double":
 			return await c_shot_double(pos,dir,shot_is,1.0)
+		"c_shot_double_medium":
+			return await c_shot_double(pos,dir,shot_is,0.75)
+		"c_shot_double_short":
+			return await c_shot_double(pos,dir,shot_is,0.5)
 		"very_short_shot":
 			return normal_shot(pos,dir,shot_is,0.35)
 		"short_shot":
@@ -175,9 +183,11 @@ func continuous_shot_double(pos:= Vector2(0, 0),dir:= Vector2(0, 0),dur:=1.0):
 	simple_shot(pos,dir,dur)
 
 func c_shot_triple(pos:= Vector2(0, 0),dir:= Vector2(0, 0),func_to_use="simple_shot",dur:=1.0):
-	await continuous_shot_double(pos,dir,dur)
+	normal_shot(pos,dir,func_to_use,dur)
 	await get_tree().create_timer(timeout_value).timeout
-	normal_shot(func_to_use,pos,dir,dur)
+	normal_shot(pos,dir,func_to_use,dur)
+	await get_tree().create_timer(timeout_value).timeout
+	normal_shot(pos,dir,func_to_use,dur)
 
 func continuous_shot_triple(pos:= Vector2(0, 0),dir:= Vector2(0, 0),dur:=1.0):
 	await continuous_shot_double(pos,dir,dur)
@@ -230,10 +240,10 @@ func four_way_shot(pos:= Vector2(0, 0),_dir:= Vector2(0, 0),func_to_use="simple_
 
 func area_shot(pos:= Vector2(0, 0),shot_is="simple_shot",dur:=1.0):
 	normal_shot(pos, Vector2.UP,shot_is,dur)
-	normal_shot(pos, Vector2.from_angle(deg_to_rad(45)),shot_is,dur)
+	# normal_shot(pos, Vector2.from_angle(deg_to_rad(45)),shot_is,dur)
 	normal_shot(pos, Vector2.RIGHT,shot_is,dur)
-	normal_shot(pos, Vector2.from_angle(deg_to_rad(135)),shot_is,dur)
+	# normal_shot(pos, Vector2.from_angle(deg_to_rad(135)),shot_is,dur)
 	normal_shot(pos, Vector2.DOWN,shot_is,dur)
-	normal_shot(pos, Vector2.from_angle(deg_to_rad(225)),shot_is,dur)
+	# normal_shot(pos, Vector2.from_angle(deg_to_rad(225)),shot_is,dur)
 	normal_shot(pos, Vector2.LEFT,shot_is,dur)
-	normal_shot(pos, Vector2.from_angle(deg_to_rad(315)),shot_is,dur)
+	# normal_shot(pos, Vector2.from_angle(deg_to_rad(315)),shot_is,dur)
