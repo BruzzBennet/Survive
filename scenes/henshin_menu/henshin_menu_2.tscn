@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://c4ajucmlpbwxn"]
+
+[ext_resource type="Script" uid="uid://bw0hwyggy5ci7" path="res://scripts/Menus/henshin_menu/henshin_menu.gd" id="1_il6xi"]
+[ext_resource type="PackedScene" uid="uid://dstfd2nwh8man" path="res://scenes/menus/button_move.tscn" id="2_xxub1"]
+[ext_resource type="PackedScene" uid="uid://cpp72lf4ylqo4" path="res://scenes/UI/PlayerUI.tscn" id="3_ev0io"]
+[ext_resource type="Texture2D" uid="uid://lqntlnhad3wa" path="res://assets/cards/Card.png" id="3_xxub1"]
+[ext_resource type="FontFile" uid="uid://bcw8ds3wtqx7e" path="res://assets/fonts/hero-italic.ttf" id="4_0qb2b"]
+[ext_resource type="PackedScene" uid="uid://3lwoa7tsv1fj" path="res://scenes/items/itemUpDown.tscn" id="5_tc8d2"]
+[ext_resource type="FontFile" uid="uid://hcb06j5s83g" path="res://assets/fonts/hero_4.ttf" id="6_l7m0n"]
+[ext_resource type="StyleBox" uid="uid://b4s4g0bbtyh4h" path="res://card_blank.tres" id="7_61rc3"]
+[ext_resource type="PackedScene" uid="uid://csbksfn8wegm7" path="res://scenes/henshin_menu/card_base.tscn" id="8_8tnh3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dkp0"]
+bg_color = Color(0.972549, 0.972549, 0.972549, 1)
+border_width_top = 2
+border_width_bottom = 2
+border_color = Color(0.6262097, 0.6262097, 0.6262097, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_il6xi"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8745098, 0.91764706, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cj6du"]
+bg_color = Color(0, 0, 0, 0.78431374)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5jcjx"]
+line_spacing = 1.0
+font = ExtResource("4_0qb2b")
+font_size = 11
+outline_size = 3
+outline_color = Color(0.33511624, 0.3351163, 0.33511612, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1lyw"]
+bg_color = Color(0.025840001, 0.025840001, 0.025840001, 0.95000005)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.735357, 0.735357, 0.735357, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_1iwen"]
+line_spacing = 0.0
+font = ExtResource("4_0qb2b")
+font_size = 11
+
+[sub_resource type="LabelSettings" id="LabelSettings_xxub1"]
+line_spacing = -3.0
+paragraph_spacing = 3.0
+font = ExtResource("6_l7m0n")
+font_size = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkji6"]
+bg_color = Color(0.24313726, 0.20784314, 0.27450982, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.735357, 0.735357, 0.735357, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_y7d4b"]
+line_spacing = -3.0
+paragraph_spacing = 3.0
+font = ExtResource("6_l7m0n")
+font_size = 11
+
+[node name="HenshinMenu" type="Control" unique_id=1324167544]
+process_mode = 3
+z_index = 98
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_il6xi")
+
+[node name="ButtonMove" parent="." unique_id=378590368 instance=ExtResource("2_xxub1")]
+
+[node name="Panel2" type="Panel" parent="." unique_id=2895132]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 12.0
+offset_right = 113.0
+offset_bottom = 52.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dkp0")
+
+[node name="Deck" type="Node2D" parent="." unique_id=1531861944]
+position = Vector2(117, 5)
+
+[node name="Panel" type="Panel" parent="Deck" unique_id=566607123]
+offset_right = 68.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_il6xi")
+
+[node name="Panel3" type="Panel" parent="Deck" unique_id=824142055]
+offset_right = 52.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_il6xi")
+
+[node name="Panel4" type="Panel" parent="Deck" unique_id=1029400502]
+offset_right = 38.0
+offset_bottom = 58.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_il6xi")
+
+[node name="Inventory" type="Node2D" parent="." unique_id=1814687163]
+position = Vector2(0, -1)
+
+[node name="Card" type="Sprite2D" parent="Inventory" unique_id=649164295]
+position = Vector2(137, 35)
+texture = ExtResource("3_xxub1")
+
+[node name="Card2" type="Sprite2D" parent="Inventory" unique_id=1016658636]
+position = Vector2(153, 35)
+texture = ExtResource("3_xxub1")
+
+[node name="Card3" type="Sprite2D" parent="Inventory" unique_id=1047903541]
+position = Vector2(166, 35)
+texture = ExtResource("3_xxub1")
+
+[node name="UI" parent="." unique_id=1412859120 instance=ExtResource("3_ev0io")]
+z_index = 0
+layout_mode = 1
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="Screen" type="Panel" parent="." unique_id=90116705]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cj6du")
+
+[node name="Label3" type="Label" parent="Screen" unique_id=1237798668]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 119.0
+offset_right = 499.0
+offset_bottom = 174.0
+text = "Equip as Suit - Attack Button (Z or J)
+Equip as Weapon - Attack S Button (X or K)
+UNEQUIP/DROP - Dodge  Button (C or L)
+Go Back - Same Button to enter (V or I)"
+label_settings = SubResource("LabelSettings_5jcjx")
+
+[node name="ItemUpDown" parent="Screen/Label3" unique_id=329888079 instance=ExtResource("5_tc8d2")]
+
+[node name="PanelContainer2" type="PanelContainer" parent="Screen" unique_id=395797445]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 181.0
+offset_right = 476.0
+offset_bottom = 236.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f1lyw")
+
+[node name="Label" type="Label" parent="Screen" unique_id=1141226899]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 184.0
+offset_right = 474.0
+offset_bottom = 197.0
+label_settings = SubResource("LabelSettings_1iwen")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Screen" unique_id=1189535449]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 193.0
+offset_right = 474.0
+offset_bottom = 203.0
+label_settings = SubResource("LabelSettings_xxub1")
+autowrap_mode = 3
+
+[node name="Panel" type="Node2D" parent="Screen" unique_id=373129143]
+unique_name_in_owner = true
+position = Vector2(156, 119)
+
+[node name="Panel" type="Panel" parent="Screen/Panel" unique_id=1313282875]
+offset_left = -1.0
+offset_right = 109.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jkji6")
+
+[node name="Card1" type="Button" parent="Screen/Panel" unique_id=484130366]
+anchors_preset = -1
+offset_right = 36.0
+offset_bottom = 55.0
+focus_neighbor_left = NodePath("../Card3")
+focus_neighbor_right = NodePath("../Card2")
+theme_override_styles/normal = ExtResource("7_61rc3")
+theme_override_styles/pressed = ExtResource("7_61rc3")
+theme_override_styles/focus = ExtResource("7_61rc3")
+
+[node name="CardBase" parent="Screen/Panel/Card1" unique_id=706061897 instance=ExtResource("8_8tnh3")]
+visible = false
+position = Vector2(18, 28)
+
+[node name="Card2" type="Button" parent="Screen/Panel" unique_id=595015216]
+anchors_preset = -1
+offset_left = 36.0
+offset_right = 72.0
+offset_bottom = 55.0
+focus_neighbor_left = NodePath("../Card1")
+focus_neighbor_right = NodePath("../Card3")
+theme_override_styles/normal = ExtResource("7_61rc3")
+theme_override_styles/pressed = ExtResource("7_61rc3")
+theme_override_styles/focus = ExtResource("7_61rc3")
+
+[node name="CardBase" parent="Screen/Panel/Card2" unique_id=365582729 instance=ExtResource("8_8tnh3")]
+visible = false
+position = Vector2(18, 28)
+
+[node name="Card3" type="Button" parent="Screen/Panel" unique_id=789141333]
+anchors_preset = -1
+offset_left = 72.0
+offset_right = 108.0
+offset_bottom = 55.0
+focus_neighbor_left = NodePath("../Card2")
+focus_neighbor_right = NodePath("../Card1")
+theme_override_styles/normal = ExtResource("7_61rc3")
+theme_override_styles/pressed = ExtResource("7_61rc3")
+theme_override_styles/focus = ExtResource("7_61rc3")
+
+[node name="CardBase" parent="Screen/Panel/Card3" unique_id=537842700 instance=ExtResource("8_8tnh3")]
+visible = false
+position = Vector2(18, 28)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2068040730]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 7.0
+offset_right = 435.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f1lyw")
+
+[node name="Label" type="Label" parent="." unique_id=1016155828]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 10.0
+offset_right = 434.0
+offset_bottom = 26.0
+label_settings = SubResource("LabelSettings_1iwen")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="." unique_id=279855390]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 19.0
+offset_right = 434.0
+offset_bottom = 35.0
+label_settings = SubResource("LabelSettings_y7d4b")
+autowrap_mode = 3

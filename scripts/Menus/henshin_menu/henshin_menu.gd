@@ -45,8 +45,7 @@ func check_for_update():
 	var suit=GLOBAL.suit.stat_boost
 	var weapon=GLOBAL.weapon.stat_boost
 	if (suit_stat_boost != suit or weapon_stat_boost!=weapon):
-		if !unequip:
-			show_details(true)
+		show_details(true)
 		suit_stat_boost=suit
 		weapon_stat_boost=weapon
 	if GLOBAL.deck.size()!=deck_size:
@@ -146,6 +145,34 @@ func _physics_process(_delta: float):
 			if child is Button and child.has_focus():
 				_play_or_discard(child)
 		check_for_update()
+
+func screen():
+	# update_deck()
+	if Input.is_action_just_pressed("henshin_menu"):
+		if was_pressed:
+			open_menu()
+		else:
+			close_menu()
+			PLAYSFX.MenuSelect()
+
+func open_menu():
+	# update_deck()
+	BGM.standBy()
+	# show_ammo()
+	%Panel/Card1.grab_focus()
+	GLOBAL.about_to_henshin=true
+	was_pressed=false
+	show_details()
+
+func close_menu():
+	BGM.stop_standBy()
+	# show_ammo(false)
+	for i in %Panel.get_children():
+		i.release_focus()
+	GLOBAL.about_to_henshin=false
+	was_pressed=true
+	unequip=false
+	show_details(true)
 	
 func take_card(button:Button,up=true):
 	var card =  button.get_child(0)
@@ -275,11 +302,11 @@ func display_info(button: Button):
 		var item =  button.get_child(0).item_summoned
 		stat_info(item)
 	else:
-		description("","")
+		description("","",-1,5,true)
 
 func stat_info(item:Equipment):
 	var desc = stat_shwocase(item.stat_boost)+item.equipment_description
-	description(item.mon_name,desc,item.mon_level,item.mon_max_level)
+	description(item.mon_name,desc,item.mon_level,item.mon_max_level, true)
 
 func stat_shwocase(equipment:Stat_Boost):
 		reset_buff_list()
@@ -310,19 +337,24 @@ func ifplus(value:int):
 	else:
 		return str(value)
 
-func description(item_name:String, desc:String,mon_level:int=-1,max_level:int=5):
+func description(item_name:String, desc:String,mon_level:int=-1,max_level:int=5,card=false):
+	var title=$Label
+	var desc_label=$Label2
+	if card:
+		title=$Screen/Label
+		desc_label=$Screen/Label2
 	if item_name=="" && desc=="":
-		$Label.text=""
-		$Label2.text=""
+		title.text=""
+		desc_label.text=""
 	elif mon_level<0:
-		$Label.text=item_name
-		$Label2.text=desc
+		title.text=item_name
+		desc_label.text=desc
 	else:
 		var level_text=" - Level " + str(mon_level) + "/" + str(max_level)
 		if mon_level>=max_level:
 			level_text= " MAX LEVEL"
-		$Label.text=item_name + level_text
-		$Label2.text=desc
+		title.text=item_name + level_text
+		desc_label.text=desc
 
 func equip_suit(button,non_global:=true,redo:=true):
 	if current_suit:
@@ -422,45 +454,22 @@ func henshin(body):
 
 func update_deck():
 	var panel = %Panel
+	var inventory = $Inventory
 	var index_num=0
 	for child in panel.get_children():
 		if child is Button:
 			child.get_child(0).visible = false
-	
+
+	for child in inventory.get_children():
+		child.visible = false
+
 	if GLOBAL.deck.size() > 0:
 		for i in GLOBAL.deck:
 			index_num+=1
 			var card = panel.get_node("Card"+str(index_num)).get_child(0)
 			card.visible=true
 			card.setup(GLOBAL.deck[index_num-1])
-
-func screen():
-	# update_deck()
-	if Input.is_action_just_pressed("henshin_menu"):
-		if was_pressed:
-			open_menu()
-		else:
-			close_menu()
-			PLAYSFX.MenuSelect()
-
-func open_menu():
-	# update_deck()
-	BGM.standBy()
-	# show_ammo()
-	%Panel/Card1.grab_focus()
-	GLOBAL.about_to_henshin=true
-	was_pressed=false
-	show_details()
-
-func close_menu():
-	BGM.stop_standBy()
-	# show_ammo(false)
-	for i in %Panel.get_children():
-		i.release_focus()
-	GLOBAL.about_to_henshin=false
-	was_pressed=true
-	unequip=false
-	show_details(true)
+			inventory.get_child(index_num-1).visible=true
 	
 
 func explode(here):

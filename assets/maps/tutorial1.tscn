@@ -11,9 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d3ttm1t3l0su0" path="res://scenes/items/Mon_card_item.tscn" id="8_qc8te"]
 [ext_resource type="Resource" uid="uid://dv2kq8tvy21i8" path="res://resources/Mons/MR.tres" id="9_hu8wq"]
 [ext_resource type="PackedScene" uid="uid://bxays1qgt17kk" path="res://scenes/Characters/spawner.tscn" id="10_qc8te"]
-[ext_resource type="Texture2D" uid="uid://caluf25nbkver" path="res://assets/MRRunRight.png" id="11_ipuf0"]
-[ext_resource type="Texture2D" uid="uid://d20p2eh5sadla" path="res://assets/MR/BodyParts/MRWeaponless.png" id="13_cqkck"]
-[ext_resource type="Texture2D" uid="uid://kwla42renok5" path="res://assets/Slash.png" id="14_s0br0"]
+[ext_resource type="PackedScene" uid="uid://3lwoa7tsv1fj" path="res://scenes/items/itemUpDown.tscn" id="13_ipuf0"]
 [ext_resource type="PackedScene" uid="uid://cwi7ljetr5qn2" path="res://assets/maps/to_level.tscn" id="15_n3ruv"]
 [ext_resource type="LabelSettings" uid="uid://bjqj56dft7sme" path="res://map_letter_theme.tres" id="16_s0br0"]
 
@@ -155,141 +153,30 @@ and points!"
 label_settings = ExtResource("6_cqkck")
 horizontal_alignment = 1
 
-[node name="Movement" type="Node2D" parent="Instrucions" unique_id=849386479]
-position = Vector2(139, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Instrucions/Movement" unique_id=656994867]
-clip_children = 2
-position = Vector2(63, 263)
-texture = ExtResource("11_ipuf0")
-hframes = 4
-frame = 3
-
-[node name="ColorRect" type="ColorRect" parent="Instrucions/Movement/Sprite2D" unique_id=99774384]
-offset_left = -16.0
-offset_top = -18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.45490196, 0.4627451, 0.6666667, 1)
-
-[node name="Label3" type="Label" parent="Instrucions/Movement" unique_id=268767975]
-offset_left = 50.0
-offset_top = 232.0
-offset_right = 304.0
-offset_bottom = 255.0
-text = "W/UP"
-label_settings = ExtResource("6_cqkck")
-
-[node name="Label4" type="Label" parent="Instrucions/Movement" unique_id=541790342]
-offset_left = 5.0
-offset_top = 256.0
-offset_right = 259.0
-offset_bottom = 279.0
-text = "A/LeFT"
-label_settings = ExtResource("6_cqkck")
-
-[node name="Label5" type="Label" parent="Instrucions/Movement" unique_id=957077387]
-offset_left = 77.0
-offset_top = 256.0
-offset_right = 331.0
-offset_bottom = 279.0
-text = "D/Right"
-label_settings = ExtResource("6_cqkck")
-
-[node name="Label6" type="Label" parent="Instrucions/Movement" unique_id=2115000750]
-offset_left = 37.0
-offset_top = 280.0
-offset_right = 291.0
-offset_bottom = 303.0
-text = "W/DOWN"
-label_settings = ExtResource("6_cqkck")
-
-[node name="Attacks" type="Node2D" parent="Instrucions" unique_id=1806971966]
-position = Vector2(221, 10)
-
-[node name="Sprite2D2" type="Sprite2D" parent="Instrucions/Attacks" unique_id=942551851]
-clip_children = 2
-position = Vector2(160, 238)
-texture = ExtResource("13_cqkck")
-hframes = 4
-vframes = 8
-frame = 25
-
-[node name="ColorRect" type="ColorRect" parent="Instrucions/Attacks/Sprite2D2" unique_id=565505764]
-offset_left = -16.0
-offset_top = -18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.45490196, 0.4627451, 0.6666667, 1)
-
-[node name="Sprite2D3" type="Sprite2D" parent="Instrucions/Attacks" unique_id=2060562177]
-clip_children = 2
-position = Vector2(180, 239)
-rotation = -1.5707964
-texture = ExtResource("14_s0br0")
-
-[node name="ColorRect" type="ColorRect" parent="Instrucions/Attacks/Sprite2D3" unique_id=920906322]
-offset_left = -16.0
-offset_top = -18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.45490196, 0.4627451, 0.6666667, 1)
-
-[node name="Label3" type="Label" parent="Instrucions/Attacks" unique_id=675560259]
-offset_left = 155.0
-offset_top = 210.0
-offset_right = 409.0
-offset_bottom = 245.0
-text = "j/z"
-label_settings = ExtResource("6_cqkck")
-
-[node name="Attacks2" type="Node2D" parent="Instrucions" unique_id=434247422]
-position = Vector2(268, 10)
-
-[node name="Sprite2D2" type="Sprite2D" parent="Instrucions/Attacks2" unique_id=1953473913]
-clip_children = 2
-position = Vector2(160, 238)
-texture = ExtResource("13_cqkck")
-hframes = 4
-vframes = 8
-frame = 25
-
-[node name="ColorRect" type="ColorRect" parent="Instrucions/Attacks2/Sprite2D2" unique_id=549215733]
-offset_left = -16.0
-offset_top = -18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.45490196, 0.4627451, 0.6666667, 1)
-
-[node name="Sprite2D3" type="Sprite2D" parent="Instrucions/Attacks2" unique_id=1563422995]
-clip_children = 2
-position = Vector2(208, 239)
-rotation = -1.5707964
-texture = ExtResource("14_s0br0")
-
-[node name="ColorRect" type="ColorRect" parent="Instrucions/Attacks2/Sprite2D3" unique_id=1952113719]
-offset_left = -16.0
-offset_top = -18.0
-offset_right = 24.0
-offset_bottom = 22.0
-color = Color(0.45490196, 0.4627451, 0.6666667, 1)
-
-[node name="Label3" type="Label" parent="Instrucions/Attacks2" unique_id=1340533462]
-offset_left = 173.0
-offset_top = 209.0
-offset_right = 427.0
-offset_bottom = 244.0
-text = "k/x"
-label_settings = ExtResource("6_cqkck")
-
 [node name="Label7" type="Label" parent="Instrucions" unique_id=1855825849]
-offset_left = 376.0
-offset_top = 267.0
-offset_right = 630.0
+offset_left = 66.0
+offset_top = 217.0
+offset_right = 320.0
 offset_bottom = 313.0
-text = "L/C - DODGE
-I/V - Equip cards from your Deck
-Q/P - Pause"
+text = "Arrow Keys - Movement
+Z - Attack
+X - Attack S (Wastes more ammo)
+C - DODGE
+V - Equip cards you've taken
+Q - Pause"
+label_settings = ExtResource("6_cqkck")
+
+[node name="Label8" type="Label" parent="Instrucions" unique_id=447011791]
+offset_left = 355.0
+offset_top = 217.0
+offset_right = 609.0
+offset_bottom = 313.0
+text = "W, A, S, D - Movement
+J - Attack
+K - Attack S (Wastes more Ammo)
+L -  Dodge
+I - Equip Cards You've Taken
+P - Pause"
 label_settings = ExtResource("6_cqkck")
 
 [node name="ChooseBetween3" parent="." unique_id=1277225118 instance=ExtResource("7_hj517")]
@@ -325,6 +212,8 @@ Heal
 Zone"
 label_settings = ExtResource("16_s0br0")
 
+[node name="ItemUpDown" parent="MHZ/Label3" unique_id=329888079 instance=ExtResource("13_ipuf0")]
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MHZ" unique_id=1777989141]
 position = Vector2(12, 288)
 shape = SubResource("RectangleShape2D_cqkck")
@@ -344,6 +233,8 @@ Identity"
 label_settings = ExtResource("16_s0br0")
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="ItemUpDown" parent="CC1/Label3" unique_id=540281231 instance=ExtResource("13_ipuf0")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CC1" unique_id=2020928262]
 rotation = 1.5707964
@@ -365,6 +256,8 @@ label_settings = ExtResource("16_s0br0")
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="ItemUpDown" parent="CC2/Label4" unique_id=1563662536 instance=ExtResource("13_ipuf0")]
+
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="CC2" unique_id=1614264087]
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_cqkck")
@@ -385,6 +278,8 @@ o
 p"
 label_settings = ExtResource("16_s0br0")
 horizontal_alignment = 1
+
+[node name="ItemUpDown" parent="Shop/Label3" unique_id=2048045530 instance=ExtResource("13_ipuf0")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Shop" unique_id=2051285961]
 shape = SubResource("RectangleShape2D_cqkck")

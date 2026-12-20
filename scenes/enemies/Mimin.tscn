@@ -2758,6 +2758,7 @@ debug_color = Color(1, 0, 0, 0.42000002)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=308848273]
 libraries/ = SubResource("AnimationLibrary_b7s4r")
+autoplay = &"Idle_3"
 
 [node name="FollowBox" parent="." unique_id=665233923 instance=ExtResource("15_6eufd")]
 follow_sfx = ExtResource("16_k8uqi")

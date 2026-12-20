@@ -13,6 +13,8 @@ func _ready() -> void:
 	if duplicated:
 		new_item(item)
 	build_w_Mon(item)
+	if view_ammo:
+		show_ammo(item)
 		
 func show_ammo(equipment:Equipment):
 	var ammo=$Ammo
@@ -46,7 +48,7 @@ func build_w_Mon(this_one_item: Equipment):
 	if mon_pod:
 		this_name+= "\nLevel " +  str(this_one_item.mon_level) + "/" + str(this_one_item.mon_max_level)
 
-	assign_type(this_one_item)
+	# assign_type(this_one_item)
 	
 	description(this_name,stat_shwocase(this_one_item.stat_boost)+this_one_item.equipment_description)
 

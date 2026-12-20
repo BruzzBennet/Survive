@@ -87,12 +87,12 @@ func weapon_setup(this_weapon:Equipment):
 			weapon_type="boot"
 		type.gun:
 			melee_shot_pattern = "medium_shot"
-			shot_pattern = "c_shot_triple"
+			shot_pattern = "simple_shot"
 			weapon_sprite=this_weapon.gun_sprite
 			weapon_type="gun"
 		type.blade:
 			melee_shot_pattern = "short_shot"
-			shot_pattern = "medium_shot"
+			shot_pattern = "simple_shot"
 			weapon_sprite=this_weapon.blade_sprite
 			weapon_type="blade"
 		type.none:
@@ -119,9 +119,9 @@ func _physics_process(delta: float) -> void:
 		player_movement(delta)
 		if !is_dodging:
 			if Input.is_action_just_pressed("attack"):
+				attack()
+			if Input.is_action_just_pressed("shoot"):
 				shoot()
-			# if Input.is_action_just_pressed("shoot"):
-			# 	shoot()
 	else:
 		play_animation("Idle_", last_direction)
 
@@ -213,11 +213,11 @@ func Short_Range_Attack():
 
 func shoot():
 	if weapon_is == type.gun:
-			atkUI.reduce_ammo(ammo_reduce)
+			atkUI.reduce_ammo(ammo_reduce*2)
 	elif weapon_is in [type.none]:
-		atkUI.reduce_stamina(ammo_reduce*0.2)
+		atkUI.reduce_stamina(ammo_reduce*0.35)
 	else:
-		atkUI.reduce_ammo(ammo_reduce*0.35)
+		atkUI.reduce_ammo(ammo_reduce)
 
 	# if GLOBAL.weapon.current_ammo >= 0:
 	$HurtBox.cancel_flash()

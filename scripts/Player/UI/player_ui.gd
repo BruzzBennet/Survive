@@ -113,10 +113,11 @@ func ammo_setup(weapon: Equipment,_spawned=true):
 	set_ammo(startingATK)
 
 func reduce_ammo(times: float = 1):
-	var depletion: float = depletion_rate * times
-	currentATK = max(0, currentATK - depletion)
-	current_weapon.current_ammo = currentATK
-	set_ammo(currentATK)
+	if GLOBAL.this_level!="res://resources/levels/tutorial.tres":
+		var depletion: float = depletion_rate * times
+		currentATK = max(0, currentATK - depletion)
+		current_weapon.current_ammo = currentATK
+		set_ammo(currentATK)
 
 func set_ammo(_current_ammo):
 	var weapon_card=get_node("CardBase2")

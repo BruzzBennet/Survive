@@ -1,6 +1,6 @@
 extends Marker2D
 
-var player_ui = preload("res://scenes/henshin_menu/henshin_menu.tscn").instantiate()
+var player_ui = preload("res://scenes/henshin_menu/henshin_menu_2.tscn").instantiate()
 
 var spawn_this_player: PackedScene = GLOBAL.player_type
 var spawn_points = []
