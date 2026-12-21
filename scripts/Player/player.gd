@@ -3,7 +3,7 @@ class_name Player_Unit
 
 var explosion_fx = preload("res://scenes/hurtParticles.tscn")
 var dash_scene = preload("res://scenes/dashparticles.tscn")
-var max_speed
+var max_speed = GLOBAL.max_speed
 var accel: float = 50
 var friction: float = 0.25
 var dodge_speed: = 1.0
@@ -41,6 +41,8 @@ var broken:=false
 var melee_shot_pattern = "short_shot"
 var shot_pattern = "short_shot"
 var starting_invincibility=true
+var suit_boost=GLOBAL.suit.stat_boost
+var weapon_boost=GLOBAL.weapon.stat_boost
 signal weapon_broken
 
 func _ready():
@@ -50,26 +52,75 @@ func _ready():
 	starting_invincibility=false
 
 
-func equip(this_suit:Equipment=suit,this_weapon:Equipment=weapon):
+func equip(this_suit:Equipment=suit,this_weapon:Equipment=weapon,update:=true):
 	suit=this_suit
 	weapon=this_weapon
 	equip_suit(this_suit)
 	equip_weapon(this_weapon)
 	$BulletManager.setup(this_weapon,this_suit,weapon_type,melee_shot_pattern,shot_pattern)
-	stats_setup(this_suit,this_weapon)
+	if update:
+		stats_setup(this_suit,this_weapon)
 
 func stats_setup(_this_suit:Equipment=suit,_this_weapon:Equipment=weapon):
-	var suit_boost=GLOBAL.show_stats_of(GLOBAL.suit)
-	var weapon_boost=GLOBAL.show_stats_of(GLOBAL.weapon)
-	var base=GLOBAL.current_character()
+	# var this_suit_boost=GLOBAL.suit.stat_boost
+	# var this_weapon_boost=GLOBAL.weapon.stat_boost
+
+	# if this_suit_boost!=suit_boost:
+	# 	print("suit boost!")
+	# 	update_stats(this_suit_boost,"suit")
+	# 	suit_boost=this_suit_boost	
+
+	# if this_weapon_boost!=weapon_boost:
+	# 	print("weapon boost!")
+	# 	update_stats(this_weapon_boost,"weapon")
+	# 	weapon_boost=this_weapon_boost
+
+	var base=GLOBAL.base_suit.stat_boost
 	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost+base.bullet_speed_boost)
+	# var new_speed=(base.bullet_speed_boost)
 	if weapon_is == type.boot:
 		new_speed+=1
 	max_speed=GLOBAL.max_speed + ((GLOBAL.max_speed * 0.1) * new_speed)
 	$HurtBox.defense = GLOBAL.defense + suit_boost.defense_boost+weapon_boost.defense_boost+base.defense_boost
+	# $HurtBox.defense=GLOBAL.defense + base.defense_boost
 	var new_ammo = 1.0 - (0.25 * (suit_boost.stamina_boost+weapon_boost.stamina_boost+base.stamina_boost))
+	# var new_ammo = 1.0 - (0.25 * (base.stamina_boost))
 	ammo_reduce = max(new_ammo,0.05)
 	
+func update_stats(stat_boost:Stat_Boost,check:String):
+	var equipment=GLOBAL.base_suit
+	var boost_this=equipment.stat_boost
+	var this_base
+
+	if check!="":
+		if check=="suit":
+			this_base=GLOBAL.base_suit
+		elif check=="weapon":
+			this_base=GLOBAL.base_weapon
+		if stat_boost==this_base.stat_boost:
+			print("Boost is base suit or base weapon, returning")
+			return
+
+	var check_this=GLOBAL.player_type.resource_path
+	boost_this=boost_this.duplicate()
+
+	if stat_boost.bullet_speed_boost!=0 or check_this==GLOBAL.dasher:
+		print("Bullet Speed Boost: "+str(stat_boost.bullet_speed_boost))
+		boost_this.bullet_speed_boost+=stat_boost.bullet_speed_boost
+	if stat_boost.stamina_boost!=0:
+		print("Stamina Boost: "+str(stat_boost.stamina_boost))
+		boost_this.stamina_boost+=stat_boost.stamina_boost
+	if stat_boost.bullet_power_boost!=0 or check_this==GLOBAL.slasher:
+		print("Bullet Power Boost: "+str(stat_boost.bullet_power_boost))
+		boost_this.bullet_power_boost+=stat_boost.bullet_power_boost
+	if stat_boost.bullet_reach_boost!=0 or check_this==GLOBAL.shooter:
+		print("Bullet Reach Boost: "+str(stat_boost.bullet_reach_boost))
+		boost_this.bullet_reach_boost+=stat_boost.bullet_reach_boost
+	if stat_boost.defense_boost!=0:
+		print("Defense Boost: "+str(stat_boost.defense_boost))
+		boost_this.defense_boost+=stat_boost.defense_boost
+	
+	equipment.stat_boost=boost_this
 
 func equip_weapon(this_weapon:Equipment):
 	GLOBAL.weapon=this_weapon
@@ -148,7 +199,7 @@ func broken_suit():
 	var henshin_menu=get_tree().current_scene.get_node("HenshinMenu")
 	henshin_menu.update_deck()
 	henshin_menu.refresh_icons()
-	equip(GLOBAL.base_suit,GLOBAL.weapon)
+	equip(GLOBAL.base_suit,GLOBAL.weapon,false)
 	
 
 func explode_fx():
@@ -165,14 +216,14 @@ func broken_weapon():
 	var henshin_menu=get_tree().current_scene.get_node("HenshinMenu")
 	henshin_menu.update_deck()
 	henshin_menu.refresh_icons()
-	equip(GLOBAL.suit,GLOBAL.base_weapon)
+	equip(GLOBAL.suit,GLOBAL.base_weapon,false)
 	GLOBAL.player_type=GLOBAL.base_player_type
 	
 func remove_weapon():
 		var player= GLOBAL.player_type.instantiate()
 		get_tree().current_scene.add_child(player)
 		player.position = global_position
-		player.equip(GLOBAL.suit,GLOBAL.base_weapon)
+		player.equip(GLOBAL.suit,GLOBAL.base_weapon,false)
 		# broken=false
 		reset_broken.call_deferred()
 		queue_free()
@@ -194,7 +245,8 @@ func attack():
 			# atkUI.reduce_ammo(ammo_reduce*0.35)
 	$HurtBox.cancel_flash()
 	Short_Range_Attack()
-	$AttackAnimationTimer.start()
+	if $AttackAnimationTimer.is_stopped():
+		$AttackAnimationTimer.start()
 	await $AttackAnimationTimer.timeout
 	can_hit = true
 	is_attacking = false
@@ -222,7 +274,8 @@ func shoot():
 	# if GLOBAL.weapon.current_ammo >= 0:
 	$HurtBox.cancel_flash()
 	Long_Range_Attack()
-	$AttackAnimationTimer.start()
+	if $AttackAnimationTimer.is_stopped():
+		$AttackAnimationTimer.start()
 	await $AttackAnimationTimer.timeout
 	can_shoot = true
 	is_shooting = false

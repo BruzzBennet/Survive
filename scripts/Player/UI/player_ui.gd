@@ -27,6 +27,12 @@ func _ready() -> void:
 	ammo_setup(GLOBAL.weapon)
 	suit_ammo_setup(GLOBAL.suit)
 
+func _process(_delta: float) -> void:
+	if GLOBAL.suit!=current_suit:
+		set_suit(GLOBAL.suit)
+	if GLOBAL.weapon!=current_weapon:
+		set_weapon(GLOBAL.weapon)
+
 func set_equipment(suit:Equipment,weapon:Equipment):
 	set_suit(suit)
 	set_weapon(weapon)
@@ -39,6 +45,7 @@ func set_suit(item:Equipment=null):
 	else:
 		$CardBase.visible=false
 		GLOBAL.suit=GLOBAL.base_suit
+	current_suit=GLOBAL.suit
 	
 func set_weapon(item:Equipment=null):
 	if item and item not in [GLOBAL.base_weapon,GLOBAL.base_suit]:
@@ -48,6 +55,7 @@ func set_weapon(item:Equipment=null):
 	else:
 		$CardBase2.visible=false
 		GLOBAL.weapon=GLOBAL.base_weapon
+	current_weapon=GLOBAL.weapon
 
 func set_hp(new_hp: float, spawned=true):
 	set_health(new_hp,spawned)
@@ -107,17 +115,17 @@ func set_icon(suit:Suit):
 	$PlayerIcon.texture=suit.helmet
 
 func ammo_setup(weapon: Equipment,_spawned=true):
-	current_weapon = weapon
+	# current_weapon = weapon
 	startingATK= weapon.current_ammo
 	currentATK= weapon.current_ammo
 	set_ammo(startingATK)
 
 func reduce_ammo(times: float = 1):
-	if GLOBAL.this_level!="res://resources/levels/tutorial.tres":
-		var depletion: float = depletion_rate * times
-		currentATK = max(0, currentATK - depletion)
-		current_weapon.current_ammo = currentATK
-		set_ammo(currentATK)
+	# if GLOBAL.this_level!="res://resources/levels/tutorial.tres":
+	var depletion: float = depletion_rate * times
+	currentATK = max(0, currentATK - depletion)
+	current_weapon.current_ammo = currentATK
+	set_ammo(currentATK)
 
 func set_ammo(_current_ammo):
 	var weapon_card=get_node("CardBase2")

@@ -77,9 +77,9 @@ func stat_shwocase(equipment:Stat_Boost):
 		else:
 			return buff_desc() + "\n"
 
-func get_stat_desc(stat_name:String, stat_value:int, boost_weapon:String=" "):
-	if item_type==boost_weapon:
-		stat_value+=1
+func get_stat_desc(stat_name:String, stat_value:int, _boost_weapon:String=" "):
+	# if item_type==boost_weapon:
+	# 	stat_value+=1
 	var desc=stat_name + ifplus(stat_value) + ". "
 	order_buff(stat_value,desc)
 
@@ -121,10 +121,13 @@ func assign_type(this_one_item: Equipment):
 		match item_type:
 			"blade":
 				this_one_item.equipment_type=Equipment.type.blade
+				this_one_item.stat_boost.bullet_power_boost+=1
 			"gun":
 				this_one_item.equipment_type=Equipment.type.gun
+				this_one_item.stat_boost.bullet_reach_boost+=1
 			"boot":
 				this_one_item.equipment_type=Equipment.type.boot
+				this_one_item.stat_boost.bullet_speed_boost+=1
 			"suit":
 				this_one_item.equipment_type=Equipment.type.suit
 			"arm":
@@ -154,6 +157,7 @@ func get_type(this_item:Equipment):
 func _on_area_2d_body_entered(body) -> void:
 	if body is Player_Unit:
 		add_card()
+		# switch_equipment(body)
 
 func add_card():
 	if GLOBAL.deck.size() < GLOBAL.deck_size:
@@ -163,17 +167,28 @@ func add_card():
 				SCORE.remove_mon(saved_index)				
 			queue_free()
 
-func switch_weapon_to_item(body):
-		match item.item_is:
-			item.item_type.weapon:
-				PLAYSFX.equip()
-				if GLOBAL.weapon.weapon_type != item.weapon.weapon_type \
-				# or GLOBAL.weapon==preload("res://resources/characters/Weapons/weaponless.tres")
-				:
-					call_deferred("switch_weapon", item.weapon, body)
-				else:
-					body.equip(GLOBAL.suit,item.weapon)
-			item.item_type.suit:
-				PLAYSFX.equip()
-				body.equip(item.suit,GLOBAL.weapon)
-		get_parent().get_parent().done()
+func switch_equipment(body):
+	var weapon_type=""
+	PLAYSFX.equip()
+	match item_type:
+		"suit":
+			body.equip(item,GLOBAL.weapon)
+		"blade":
+			weapon_type=GLOBAL.slasher
+		"gun":
+			weapon_type=GLOBAL.shooter
+		"boot":
+			weapon_type=GLOBAL.dasher
+	if item_type!="suit":
+		call_deferred("switch_weapon",item, weapon_type, body)
+	queue_free()
+
+func switch_weapon(weapon,type,body):
+	var player_scene=load(type)
+	var this_player = player_scene.instantiate()
+	get_tree().current_scene.add_child(this_player)
+	this_player.position = body.global_position
+	body.queue_free()
+	this_player.equip(GLOBAL.suit,weapon)
+	GLOBAL.player_type=player_scene
+	GLOBAL.player=this_player

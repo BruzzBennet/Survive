@@ -11,6 +11,7 @@ var card_item_drop=preload("res://scenes/items/Mon_card_item.tscn")
 var consume: PackedScene = preload("res://scenes/DiedExplosion.tscn")
 var suit_stat_boost=GLOBAL.suit.stat_boost
 var weapon_stat_boost=GLOBAL.weapon.stat_boost
+var stats=GLOBAL.base_suit.stat_boost	
 var unequip:=false
 var buff_values:=[]
 # var total_level:=0
@@ -44,8 +45,12 @@ func refresh_icons():
 func check_for_update():
 	var suit=GLOBAL.suit.stat_boost
 	var weapon=GLOBAL.weapon.stat_boost
-	if (suit_stat_boost != suit or weapon_stat_boost!=weapon):
+	var current_stats=GLOBAL.base_suit.stat_boost
+	if suit_stat_boost != suit \
+	or weapon_stat_boost!=weapon\
+	or stats != current_stats:
 		show_details(true)
+		stats=current_stats
 		suit_stat_boost=suit
 		weapon_stat_boost=weapon
 	if GLOBAL.deck.size()!=deck_size:
@@ -113,9 +118,9 @@ func global_stat_showcase():
 			this_desc="DEF " + ifplus(defense_boost) + ".  "
 			order_buff(defense_boost,this_desc)
 		if GLOBAL.suit.equipment_description:
-			desc+=GLOBAL.suit.equipment_description + "\n"
+			desc+="("+GLOBAL.suit.mon_name+") "+GLOBAL.suit.equipment_description + "\n"
 		if GLOBAL.weapon.equipment_description:
-			desc+=GLOBAL.weapon.equipment_description + "\n"
+			desc+="("+GLOBAL.weapon.mon_name+") "+GLOBAL.weapon.equipment_description + "\n"
 		if buff_desc()=="" and desc=="":
 			return "(NO Stat Boosts)"
 		return buff_desc()+"\n"+desc

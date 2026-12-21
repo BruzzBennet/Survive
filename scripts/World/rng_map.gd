@@ -31,7 +31,7 @@ var first_player_starting_point
 var current_level
 var max_enemy_amount:= 10
 var portal_points = []
-var level_treshold = 3
+var level_treshold = 2
 
 func _ready() -> void:
 	# print(str(GLOBAL.current_level))

@@ -14,8 +14,12 @@ var idle_time := 0.0
 var boost = 1.0
 var animated_sprite_2d 
 @onready var this_enemy = get_parent()
+var chase = preload("res://scenes/enemies/chase.tscn")
+var follow:=true
 
 func _ready() -> void:
+	if follow:
+		get_parent().call_deferred("add_child", chase.instantiate())
 	animated_sprite_2d = get_parent().get_node_or_null("AnimationPlayer")
 	if diagonal:
 		last_direction = choose([
@@ -36,10 +40,11 @@ func _ready() -> void:
 	chasing = false
 
 func _physics_process(_delta):
-	if !choppy:
-		move()
-	elif chasing:
-		move()
+	# if !choppy:
+	# 	move()
+	# elif chasing:
+	# 	move()
+	move()
 	check_margins()
 	this_enemy.position = this_enemy.position.clamp(Vector2(margin, 40), Vector2(screen_size.x - margin, screen_size.y - margin))
 	if !chasing:

@@ -7,7 +7,7 @@ extends Node2D
 const margin = 12
 var screen_size: Vector2
 var last_direction = Vector2.RIGHT
-var chasing: bool
+var chasing: bool=true
 var idle_time = time_to_change_dir
 var boost = 1.0
 # var jumps=0
@@ -19,31 +19,37 @@ var boost = 1.0
 func _ready() -> void:
 	add_to_group("enemy")
 	screen_size = get_viewport_rect().size
-	chasing = false
 
 func _physics_process(_delta):
 	this_enemy.position = this_enemy.position.clamp(
 		Vector2(margin, 40), 
 		Vector2(screen_size.x - margin, screen_size.y - margin)
 		)
-	if !chasing:
-		idle_time += _delta
-		if idle_time >= time_to_change_dir:
-			var new_position=get_new_position(-6)
-			if !can_jump_to(new_position):	
-				new_position=this_enemy.position
-			jump(new_position)
-			idle_time = 0.0				
+	idle_time += _delta
+	if idle_time >= time_to_change_dir:
+		var new_position=get_new_position(-6)
+		if !can_jump_to(new_position):	
+			new_position=this_enemy.position
+		jump(new_position)
+		idle_time = 0.0				
 			
 
 func get_new_position(dist:=0):
-	last_direction = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
+	if chasing and get_player():
+		last_direction=(get_player().global_position - this_enemy.global_position).normalized()
+	else:
+		last_direction = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
 	var new_position = this_enemy.position + last_direction * (jump_distance+dist)
 	new_position = new_position.clamp(
 		Vector2(margin, 40),
 		Vector2(screen_size.x - margin, screen_size.y - margin)
 	)
 	return new_position
+
+func get_player():
+	for child in get_tree().current_scene.get_children():
+		if child is Player_Unit:
+			return child
 
 func can_jump_to(new_position: Vector2) -> bool:
 

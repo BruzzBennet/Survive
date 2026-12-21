@@ -156,10 +156,10 @@ offset_left = 274.0
 offset_top = 119.0
 offset_right = 499.0
 offset_bottom = 174.0
-text = "Equip as Suit - Attack Button (Z or J)
-Equip as Weapon - Attack S Button (X or K)
-UNEQUIP/DROP - Dodge  Button (C or L)
-Go Back - Same Button to enter (V or I)"
+text = "Z - Equip as Suit
+X - Equip as Weapon
+C - UNEQUIP/DROP
+I - Go Back"
 label_settings = SubResource("LabelSettings_5jcjx")
 
 [node name="ItemUpDown" parent="Screen/Label3" unique_id=329888079 instance=ExtResource("5_tc8d2")]
@@ -246,26 +246,26 @@ position = Vector2(18, 28)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2068040730]
 layout_mode = 0
-offset_left = 195.0
+offset_left = 192.0
 offset_top = 7.0
-offset_right = 435.0
+offset_right = 432.0
 offset_bottom = 62.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_f1lyw")
 
 [node name="Label" type="Label" parent="." unique_id=1016155828]
 layout_mode = 0
-offset_left = 197.0
+offset_left = 194.0
 offset_top = 10.0
-offset_right = 434.0
+offset_right = 431.0
 offset_bottom = 26.0
 label_settings = SubResource("LabelSettings_1iwen")
 autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="." unique_id=279855390]
 layout_mode = 0
-offset_left = 197.0
+offset_left = 194.0
 offset_top = 19.0
-offset_right = 434.0
+offset_right = 431.0
 offset_bottom = 35.0
 label_settings = SubResource("LabelSettings_y7d4b")
 autowrap_mode = 3

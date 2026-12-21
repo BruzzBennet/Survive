@@ -38,6 +38,7 @@ position = Vector2(0, 17)
 texture = ExtResource("4_ys6w7")
 
 [node name="Label" type="Label" parent="." unique_id=1517963257]
+visible = false
 offset_left = -26.0
 offset_top = -24.0
 offset_right = 14.0
