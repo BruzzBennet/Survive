@@ -48,7 +48,8 @@ func build_w_Mon(this_one_item: Equipment):
 	if mon_pod:
 		this_name+= "\nLevel " +  str(this_one_item.mon_level) + "/" + str(this_one_item.mon_max_level)
 
-	# assign_type(this_one_item)
+	if GLOBAL.specific_card:
+		assign_type(this_one_item)
 	
 	description(this_name,stat_shwocase(this_one_item.stat_boost)+this_one_item.equipment_description)
 
@@ -156,8 +157,10 @@ func get_type(this_item:Equipment):
 
 func _on_area_2d_body_entered(body) -> void:
 	if body is Player_Unit:
-		add_card()
-		# switch_equipment(body)
+		if GLOBAL.specific_card:
+			switch_equipment(body)
+		else:
+			add_card()
 
 func add_card():
 	if GLOBAL.deck.size() < GLOBAL.deck_size:

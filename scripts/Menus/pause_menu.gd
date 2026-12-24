@@ -19,7 +19,7 @@ func resume():
 	PLAYSFX.MenuSelect()
 	hide()
 	get_tree().paused=false
-	var henshin_menu=get_tree().current_scene.get_node_or_null("HenshinMenu")
+	var henshin_menu=get_tree().current_scene.get_node_or_null("HM/HenshinMenu")
 	if henshin_menu:
 		if henshin_menu.get_node("Screen").visible==true:
 			henshin_menu.open_menu()

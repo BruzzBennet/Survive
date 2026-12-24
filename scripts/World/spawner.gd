@@ -1,6 +1,6 @@
 extends Marker2D
 
-var player_ui = preload("res://scenes/henshin_menu/henshin_menu_2.tscn").instantiate()
+var player_ui = preload("res://scenes/henshin_menu/henshin_menu_3.tscn").instantiate()
 
 var spawn_this_player: PackedScene = GLOBAL.player_type
 var spawn_points = []
@@ -40,7 +40,7 @@ func spawn_player():
 	var player=GLOBAL.player
 	if !player:
 		get_tree().current_scene.add_child(player_ui)
-		player_ui.global_position=Vector2(0,0)
+		# player_ui.global_position=Vector2(0,0)
 
 		player = spawn_this_player.instantiate()
 		get_tree().current_scene.add_child(player)

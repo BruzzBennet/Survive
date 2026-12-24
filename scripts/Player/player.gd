@@ -23,7 +23,8 @@ var weapon_type
 @export var palette: MonRanger_pallete
 @export var footstep_frames: Array[int] = [4,6,8,10,12,14,16,18]
 @onready var animated_sprite_2d = $AnimationPlayer2D
-@onready var atkUI = get_tree().current_scene.get_node("HenshinMenu/UI")
+@onready var henshin_menu=get_tree().current_scene.get_node("HM/HenshinMenu")
+@onready var atkUI = henshin_menu.get_node("UI")
 const margin = 12
 var last_direction = Vector2.DOWN
 var screen_size: Vector2
@@ -196,7 +197,6 @@ func broken_suit():
 	explode_fx()
 	PLAYSFX.crunchyMash()
 	PLAYSFX.unequip()
-	var henshin_menu=get_tree().current_scene.get_node("HenshinMenu")
 	henshin_menu.update_deck()
 	henshin_menu.refresh_icons()
 	equip(GLOBAL.base_suit,GLOBAL.weapon,false)
@@ -213,7 +213,6 @@ func broken_weapon():
 	explode_fx()
 	PLAYSFX.crunchyMash()
 	PLAYSFX.unequip()
-	var henshin_menu=get_tree().current_scene.get_node("HenshinMenu")
 	henshin_menu.update_deck()
 	henshin_menu.refresh_icons()
 	equip(GLOBAL.suit,GLOBAL.base_weapon,false)
@@ -377,7 +376,6 @@ func reset_ammo(on_start=true):
 	recharge_ammo(GLOBAL.suit)
 	atkUI.ammo_setup(GLOBAL.weapon)
 	atkUI.suit_ammo_setup(GLOBAL.suit)
-	var henshin_menu=get_tree().current_scene.get_node("HenshinMenu")
 	henshin_menu.update_deck()
 	if !on_start:
 		PLAYSFX.recover()

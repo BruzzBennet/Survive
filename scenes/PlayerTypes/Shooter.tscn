@@ -3279,7 +3279,6 @@ shape = SubResource("RectangleShape2D_cnsif")
 position = Vector2(0, 1)
 collision_layer = 0
 collision_mask = 3
-max_health = 7
 takes_damage_from = 1
 receives_knockback = true
 gets_stunned = true
@@ -3312,3 +3311,5 @@ attack = ExtResource("14_vllqc")
 position = Vector2(0, -1)
 shape = SubResource("CircleShape2D_boual")
 debug_color = Color(1, 0, 0, 0.42000002)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=295575725]

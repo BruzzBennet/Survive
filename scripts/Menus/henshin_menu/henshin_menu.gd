@@ -18,7 +18,7 @@ var buff_values:=[]
 
 func _ready() -> void:
 	deck_size=GLOBAL.deck.size()
-	ui=get_tree().current_scene.get_node("HenshinMenu/UI")
+	ui=get_tree().current_scene.get_node("HM/HenshinMenu/UI")
 	update_deck()
 	refresh_icons()	
 	show_details(true)

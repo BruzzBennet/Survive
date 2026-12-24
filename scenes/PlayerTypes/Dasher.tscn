@@ -4973,3 +4973,5 @@ one_shot = true
 [node name="WeaponEffect" type="Node2D" parent="." unique_id=373212495]
 
 [node name="SuitEffect" type="Node2D" parent="." unique_id=2021726517]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=425682608]

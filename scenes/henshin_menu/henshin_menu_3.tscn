@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bm63bn8m5lant"]
+
+[ext_resource type="PackedScene" uid="uid://c4ajucmlpbwxn" path="res://scenes/henshin_menu/henshin_menu_2.tscn" id="1_qqeey"]
+
+[node name="HM" type="CanvasLayer" unique_id=301429336]
+
+[node name="HenshinMenu" parent="." unique_id=1324167544 instance=ExtResource("1_qqeey")]

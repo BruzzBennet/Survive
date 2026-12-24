@@ -3781,7 +3781,6 @@ position = Vector2(-1.75, 12)
 shape = SubResource("RectangleShape2D_jptdl")
 
 [node name="HurtBox" parent="." unique_id=850522042 instance=ExtResource("1_wak01")]
-max_health = 7
 takes_damage_from = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=857715033]
@@ -3859,3 +3858,5 @@ shape = SubResource("RectangleShape2D_jptdl")
 
 [node name="AnimationPlayer2D" type="AnimationPlayer" parent="." unique_id=1712981273]
 libraries/ = SubResource("AnimationLibrary_1ncwp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=862107994]

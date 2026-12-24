@@ -30,9 +30,7 @@ font_size = 14
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
-[node name="Score" type="Node2D" unique_id=107499319]
-light_mask = 8192
-visibility_layer = 8192
+[node name="Score" type="CanvasLayer" unique_id=1186927142]
 
 [node name="Panel3" type="Panel" parent="." unique_id=579627232]
 visible = false

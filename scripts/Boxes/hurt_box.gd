@@ -66,7 +66,7 @@ func _ready():
 			drops_items=false
 			if drops:
 				drops.duplicate()
-			hpUI = get_tree().current_scene.get_node("HenshinMenu/UI")
+			hpUI = get_tree().current_scene.get_node("HM/HenshinMenu/UI")
 			defense=GLOBAL.defense
 			defense=max(defense,0)
 	elif takes_damage_from == attack_source.player:
