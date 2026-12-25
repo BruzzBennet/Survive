@@ -1,6 +1,6 @@
 extends Node
 
-var specific_card:=false
+var specific_card:=true
 var starting_level="res://scenes/worlds/start_world.tscn"
 
 var base_weapon=preload("res://resources/Mons/sergyo.tres")

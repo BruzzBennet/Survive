@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cax0jfx0imua8" path="res://scripts/Player/player.gd" id="1_n2yii"]
 [ext_resource type="PackedScene" uid="uid://2e7a6m6g18hl" path="res://scenes/bullet.tscn" id="4_31gse"]
 [ext_resource type="Texture2D" uid="uid://03ynbfveqfmk" path="res://assets/MR/scarf_white.png" id="5_5hb67"]
+[ext_resource type="PackedScene" uid="uid://b6yv4bywma165" path="res://scenes/PlayerTypes/scarf.tscn" id="5_hthvt"]
 [ext_resource type="Texture2D" uid="uid://3kybjfo0bofs" path="res://assets/Weapons/Guns/Lazer_Gun.png" id="5_odyo7"]
 [ext_resource type="Texture2D" uid="uid://dwwxljqniuq2q" path="res://assets/MR/BodyParts/Helmets/Helmet_MROG.png" id="6_y1mgj"]
 [ext_resource type="Shader" uid="uid://bivbni0u3mi5d" path="res://shaders/palette_changer_and_hurt.gdshader" id="7_y660b"]
@@ -14,6 +15,15 @@
 [ext_resource type="PackedScene" uid="uid://bstabgb4bl3q6" path="res://scenes/boxes/hurt_box.tscn" id="13_3ctro"]
 [ext_resource type="PackedScene" uid="uid://cglw5ss388y7r" path="res://scenes/boxes/hitbox.tscn" id="14_44t4v"]
 [ext_resource type="Resource" uid="uid://c52eksclkoven" path="res://resources/characters/MR/Attacks/2damage1knockback.tres" id="15_tejji"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xcnp1"]
+shader = ExtResource("7_y660b")
+shader_parameter/palette_from = ExtResource("8_jjanl")
+shader_parameter/palette_to = ExtResource("9_hq32k")
+shader_parameter/palette_size = 7
+shader_parameter/tolerance = 0.01
+shader_parameter/flash_modifier = 0.0
+shader_parameter/flash_color = Color(1, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hthvt"]
 atlas = ExtResource("5_5hb67")
@@ -50,15 +60,6 @@ animations = [{
 "name": &"default",
 "speed": 10.0
 }]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xcnp1"]
-shader = ExtResource("7_y660b")
-shader_parameter/palette_from = ExtResource("8_jjanl")
-shader_parameter/palette_to = ExtResource("9_hq32k")
-shader_parameter/palette_size = 7
-shader_parameter/tolerance = 0.01
-shader_parameter/flash_modifier = 0.0
-shader_parameter/flash_color = Color(1, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k00j2"]
 size = Vector2(16, 10)
@@ -3541,11 +3542,8 @@ texture = ExtResource("6_y1mgj")
 hframes = 4
 frame = 2
 
-[node name="Scarf_Back" type="AnimatedSprite2D" parent="Skeleton" unique_id=828975308]
+[node name="Scarf_Back" parent="Skeleton" unique_id=205221100 instance=ExtResource("5_hthvt")]
 position = Vector2(-9.5, -2)
-sprite_frames = SubResource("SpriteFrames_1nw5b")
-autoplay = "default"
-frame_progress = 0.07646451
 
 [node name="Sprite" type="Sprite2D" parent="Skeleton" unique_id=748661959]
 material = SubResource("ShaderMaterial_xcnp1")
@@ -3562,17 +3560,17 @@ texture = ExtResource("6_y1mgj")
 hframes = 4
 frame = 1
 
-[node name="Scarf_Front" type="AnimatedSprite2D" parent="Skeleton" unique_id=1215639989]
-position = Vector2(7.5, 0)
-sprite_frames = SubResource("SpriteFrames_1nw5b")
-autoplay = "default"
-frame_progress = 0.48283622
-
 [node name="Weapon_Front" type="Sprite2D" parent="Skeleton" unique_id=357442553]
 visible = false
 position = Vector2(8.5, 1)
 texture = ExtResource("5_odyo7")
 hframes = 7
+
+[node name="Scarf_Front" type="AnimatedSprite2D" parent="Skeleton" unique_id=1215639989]
+position = Vector2(7.5, 0)
+sprite_frames = SubResource("SpriteFrames_1nw5b")
+autoplay = "default"
+frame_progress = 0.48283622
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323666179]
 visibility_layer = 7

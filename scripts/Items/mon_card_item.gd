@@ -117,22 +117,25 @@ func new_item(this_one_item: Equipment):
 
 func assign_type(this_one_item: Equipment):
 	item_type=get_type(this_one_item)
+	var new_stat_boost=this_one_item.stat_boost.duplicate()
 	var item_type_icon: String
 	if item_type!="":
 		match item_type:
 			"blade":
 				this_one_item.equipment_type=Equipment.type.blade
-				this_one_item.stat_boost.bullet_power_boost+=1
+				new_stat_boost.bullet_power_boost+=1
 			"gun":
 				this_one_item.equipment_type=Equipment.type.gun
-				this_one_item.stat_boost.bullet_reach_boost+=1
+				new_stat_boost.bullet_reach_boost+=1
 			"boot":
 				this_one_item.equipment_type=Equipment.type.boot
-				this_one_item.stat_boost.bullet_speed_boost+=1
+				new_stat_boost.bullet_speed_boost+=1
 			"suit":
 				this_one_item.equipment_type=Equipment.type.suit
 			"arm":
 				this_one_item.equipment_type=Equipment.type.arm
+				new_stat_boost.ammo_boost+=1
+		this_one_item.stat_boost = new_stat_boost
 		item_type_icon = "res://assets/cards/icons/"+item_type+".png"
 		$CardNode/Type.texture=load(item_type_icon)
 

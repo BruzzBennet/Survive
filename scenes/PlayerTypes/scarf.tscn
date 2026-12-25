@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b6yv4bywma165"]
+
+[ext_resource type="Texture2D" uid="uid://03ynbfveqfmk" path="res://assets/MR/scarf_white.png" id="1_h3uhg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hthvt"]
+atlas = ExtResource("1_h3uhg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00sev"]
+atlas = ExtResource("1_h3uhg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxs13"]
+atlas = ExtResource("1_h3uhg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31gse"]
+atlas = ExtResource("1_h3uhg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nw5b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hthvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00sev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxs13")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31gse")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Scarf_Back" type="AnimatedSprite2D" unique_id=205221100]
+sprite_frames = SubResource("SpriteFrames_1nw5b")
+autoplay = "default"
+frame_progress = 0.07646451

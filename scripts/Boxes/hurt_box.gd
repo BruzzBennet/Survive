@@ -52,7 +52,7 @@ func _ready():
 	if takes_damage_from == attack_source.enemy or mimin:
 		sprite = get_parent().get_node("Skeleton/Sprite")
 		for piece in get_parent().get_node("Skeleton").get_children():
-			if piece is Sprite2D and piece != sprite:
+			if (piece is Sprite2D or piece is AnimatedSprite2D) and piece != sprite:
 					shared_material = ShaderMaterial.new()
 					shared_material.shader = preload("res://scenes/hurt_shader.gdshader")
 					piece.material = shared_material
