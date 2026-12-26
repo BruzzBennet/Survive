@@ -1,9 +1,11 @@
 extends Area2D
 class_name HurtBox_Component
 
-var died_fx: PackedScene = preload("res://scenes/DiedExplosion.tscn")
-var hurt_fx: PackedScene = preload("res://scenes/hurtParticles.tscn")
-var card=preload("res://scenes/items/Mon_card_item.tscn")
+var died_fx= GLOBAL.died_fx
+var hurt_fx= GLOBAL.hurt_fx
+var fainted_player:=preload("res://scenes/PlayerTypes/fainted.tscn")
+var card=GLOBAL.card
+var stat_boost=GLOBAL.stat_boost
 var shared_material: ShaderMaterial
 @export var defense: float = 1.0
 @export var takes_damage_from: attack_source
@@ -74,7 +76,8 @@ func _ready():
 			set_collision_mask_value(4, true)
 			set_collision_mask_value(5, true)
 			set_collision_mask_value(6, true)
-			
+			if drops and !mimin:
+				drops.duplicate()
 			health = max_health
 			if GLOBAL.current_level>=50:
 				defense+=1.0
@@ -245,18 +248,28 @@ func dead_enemy(increase_score=true):
 		SCORE.increaseBy(score_value)
 	PLAYSFX.died()
 	var drop_item = randi_range(0,3)
-	if drop_item==0:
+	if drop_item==0 and !mimin and drops:
 		call_deferred("item_drop")
 		
 
 func item_drop():
-	if !drops==null:
-		var item_dropped=drops
-		var card_drop = card.instantiate()
-		card_drop.global_position=global_position
-		card_drop.item=item_dropped.duplicate()
-		card_drop.item.stat_boost=drops.stat_boost.duplicate()
-		get_tree().current_scene.add_child(card_drop)
+	var drop
+	var item_dropped=drops
+	var stat_drops = item_dropped.stat_boost_drop
+	var drop_amount:=0
+	if stat_drops.size()>0:
+		drop_amount+=1
+
+	if randi_range(0,drop_amount)==0:
+		drop = card.instantiate()
+		drop.item=item_dropped.duplicate()
+		drop.item.stat_boost=drops.stat_boost.duplicate()
+	else:
+		item_dropped=stat_drops.pick_random()
+		drop=stat_boost.instantiate()
+
+	drop.global_position=global_position		
+	get_tree().current_scene.add_child(drop)
 		
 func spawn(this: Variant):
 	var spawn_this=this.instantiate()
@@ -264,6 +277,9 @@ func spawn(this: Variant):
 	get_tree().current_scene.add_child(spawn_this)
 
 func gameover():
+	var player=fainted_player.instantiate()
+	player.global_position = global_position
+	get_tree().current_scene.add_child(player)
 	var death_timer = get_tree().current_scene.get_node("DeathTimer")
 	death_timer.start()
 	BGM.GameOver()

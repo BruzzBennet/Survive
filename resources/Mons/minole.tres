@@ -11,6 +11,8 @@
 [ext_resource type="AudioStream" uid="uid://cwy0bt2iirh15" path="res://assets/audio/bomb_throw.wav" id="9_ln1yt"]
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="10_wqjgf"]
 [ext_resource type="Resource" uid="uid://nt0fyoilkhyg" path="res://resources/stat_boosts/minole.tres" id="11_n2cex"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="12_n2cex"]
+[ext_resource type="Resource" uid="uid://djcigdkff1h2j" path="res://resources/stat_boosts/power.tres" id="13_wfwil"]
 
 [resource]
 script = ExtResource("10_wqjgf")
@@ -27,4 +29,5 @@ normal_attack_sfx = ExtResource("9_ln1yt")
 special_attack_sfx = ExtResource("9_ln1yt")
 stat_boost = ExtResource("11_n2cex")
 effect_added = ExtResource("5_yg3e2")
+stat_boost_drop = Array[ExtResource("12_n2cex")]([ExtResource("13_wfwil")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

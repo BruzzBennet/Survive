@@ -14,20 +14,22 @@ var weapon_stat_boost=GLOBAL.weapon.stat_boost
 var stats=GLOBAL.base_suit.stat_boost	
 var unequip:=false
 var buff_values:=[]
+var no_manual_equip=GLOBAL.specific_card
 # var total_level:=0
 
 func _ready() -> void:
 	deck_size=GLOBAL.deck.size()
 	ui=get_tree().current_scene.get_node("HM/HenshinMenu/UI")
 	update_deck()
-	refresh_icons()	
 	show_details(true)
-	for child in %Panel.get_children():
-		if child is Button:
-			located_in=child.get_child(0).position.y
-			child.focus_entered.connect(display_info.bind(child))
-			child.focus_entered.connect(take_card.bind(child))
-			child.focus_exited.connect(take_card.bind(child,false))
+	if !no_manual_equip:
+		refresh_icons()	
+		for child in %Panel.get_children():
+			if child is Button:
+				located_in=child.get_child(0).position.y
+				child.focus_entered.connect(display_info.bind(child))
+				child.focus_entered.connect(take_card.bind(child))
+				child.focus_exited.connect(take_card.bind(child,false))
 
 func refresh_icons():
 	for child in %Panel.get_children():
@@ -94,14 +96,14 @@ func global_stat_showcase():
 		var bullet_reach_boost = weapon.bullet_reach_boost+suit.bullet_reach_boost+base.bullet_reach_boost
 		var defense_boost=weapon.defense_boost+suit.defense_boost+base.defense_boost
 		# if get_player():
-		var check_this=GLOBAL.player_type.resource_path
-		match check_this:
-			GLOBAL.slasher:
-				bullet_power_boost+=1
-			GLOBAL.shooter:
-				bullet_reach_boost+=1
-			GLOBAL.dasher:
-				bullet_speed_boost+=1
+		# var check_this=GLOBAL.player_type.resource_path
+		# match check_this:
+		# 	GLOBAL.slasher:
+		# 		bullet_power_boost+=1
+		# 	GLOBAL.shooter:
+		# 		bullet_reach_boost+=1
+		# 	GLOBAL.dasher:
+		# 		bullet_speed_boost+=1
 		if bullet_speed_boost!=0:
 			this_desc="SPD " + ifplus(bullet_speed_boost) + ".  "
 			order_buff(bullet_speed_boost,this_desc)
@@ -109,7 +111,7 @@ func global_stat_showcase():
 			this_desc="AMO " + ifplus(stamina_boost) + ".  "
 			order_buff(stamina_boost,this_desc)
 		if bullet_power_boost!=0:
-			this_desc="PRC " + ifplus(bullet_power_boost) + ".  "
+			this_desc="SYZ " + ifplus(bullet_power_boost) + ".  "
 			order_buff(bullet_power_boost,this_desc)
 		if bullet_reach_boost!=0:
 			this_desc="RCH " + ifplus(bullet_reach_boost) + ".  "
@@ -145,10 +147,11 @@ func buff_desc():
 
 func _physics_process(_delta: float):
 	if !get_tree().paused:
-		screen()
-		for child in %Panel.get_children():
-			if child is Button and child.has_focus():
-				_play_or_discard(child)
+		if !no_manual_equip:
+			screen()
+			for child in %Panel.get_children():
+				if child is Button and child.has_focus():
+					_play_or_discard(child)
 		check_for_update()
 
 func screen():
@@ -323,7 +326,7 @@ func stat_shwocase(equipment:Stat_Boost):
 			desc="Ammo " + ifplus(equipment.stamina_boost) + ". "
 			order_buff(equipment.stamina_boost,desc)
 		if equipment.bullet_power_boost!=0:
-			desc="Bullet Pierce " + ifplus(equipment.bullet_power_boost) + ". "
+			desc="Bullet Size " + ifplus(equipment.bullet_power_boost) + ". "
 			order_buff(equipment.bullet_power_boost,desc)
 		if equipment.bullet_reach_boost!=0:
 			desc="Bullet Reach " + ifplus(equipment.bullet_reach_boost) + ". "

@@ -166,7 +166,6 @@ libraries/ = SubResource("AnimationLibrary_pqtu3")
 collision_layer = 2
 collision_mask = 8
 defense = 0.0
-score_value = 100
 drops = ExtResource("9_ros7y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=924731486]

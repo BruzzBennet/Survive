@@ -14,6 +14,9 @@ var weapon_effect
 var suit_effect
 var melee_shot_pattern: Callable
 var special_shot_pattern: Callable
+var base_bullet_size:=0.5
+var bullet_size:=0
+var size_update:=0.0
 
 func reset_stats():
 	speed= base_speed
@@ -31,15 +34,17 @@ func setup(bullet:Equipment,suit:Equipment,weapon_is:String,melee_shot:String,sp
 	weapon_type=weapon_is
 	var suit_boost=suit.stat_boost
 	var weapon_boost=bullet.stat_boost
-	var base=GLOBAL.current_character()
-	var new_durability = durability + weapon_boost.bullet_power_boost + suit_boost.bullet_power_boost + base.bullet_power_boost
+	var base=GLOBAL.base_suit.stat_boost
+	size_update=(weapon_boost.bullet_power_boost + suit_boost.bullet_power_boost + base.bullet_power_boost)/2
+	var new_size = base_bullet_size * (weapon_boost.bullet_power_boost + suit_boost.bullet_power_boost + base.bullet_power_boost)
 	var new_speed = weapon_boost.bullet_speed_boost+suit_boost.bullet_speed_boost + base.bullet_speed_boost
-	match weapon_type:
-		"blade":
-			new_durability+=1
-		"gun":
-			new_speed+=1
-	durability = max(new_durability,1)
+	# match weapon_type:
+	# 	"blade":
+	# 		new_durability+=1
+	# 	"gun":
+	# 		new_speed+=1
+	bullet_size = max(new_size,0)
+	# print("bullet_size: "+ str(1+bullet_size))
 	speed+=(base_speed/3)*(new_speed)
 	time_on_field+=(time_on_field/3)*(weapon_boost.bullet_reach_boost+suit_boost.bullet_reach_boost+base.bullet_reach_boost)
 	bullet_scene = weapon.bullet_scene
@@ -148,6 +153,8 @@ func simple_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),_func_to_use="simple_sh
 	bullet.set_player(get_player())
 	bullet.damage_done=bullet_damage
 	add_child(bullet)
+	var size=(1+bullet_size)
+	bullet.scale = Vector2(size,size)
 	bullet.direction = dir.normalized()
 	bullet.global_position = pos + dir * 10
 	if dir.x > 0:
@@ -195,22 +202,26 @@ func continuous_shot_triple(pos:= Vector2(0, 0),dir:= Vector2(0, 0),dur:=1.0):
 	simple_shot(pos,dir,dur)
 
 func dual_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),func_to_use="simple_shot",dur:=1.0):
-	normal_shot(pos,dir.rotated(deg_to_rad(15)),func_to_use,dur)
-	normal_shot(pos,dir.rotated(deg_to_rad(-15)),func_to_use,dur)
+	var degree=15*(size_update+1)
+	normal_shot(pos,dir.rotated(deg_to_rad(degree)),func_to_use,dur)
+	normal_shot(pos,dir.rotated(deg_to_rad(degree*-1)),func_to_use,dur)
 
 func double_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),_func_to_use="simple_shot",dur:=1.0):
-	simple_shot(pos,dir.rotated(deg_to_rad(5)),dur)
-	simple_shot(pos,dir.rotated(deg_to_rad(-5)),dur)
+	var degree=10*(size_update+1)
+	simple_shot(pos,dir.rotated(deg_to_rad(degree)),dur)
+	simple_shot(pos,dir.rotated(deg_to_rad(degree*-1)),dur)
 
 func tri_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),func_to_use="simple_shot",dur:=1.0):
+	var degree=15*(size_update+1)
 	normal_shot(pos,dir,func_to_use,dur)
-	normal_shot(pos,dir.rotated(deg_to_rad(15)),func_to_use,dur)
-	normal_shot(pos,dir.rotated(deg_to_rad(-15)),func_to_use,dur)
+	normal_shot(pos,dir.rotated(deg_to_rad(degree)),func_to_use,dur)
+	normal_shot(pos,dir.rotated(deg_to_rad(degree*-1)),func_to_use,dur)
 
 func triple_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),_func_to_use="simple_shot",dur:=1.0):
+	var degree=12*(size_update+1)
 	simple_shot(pos,dir,dur)
-	simple_shot(pos,dir.rotated(deg_to_rad(6)),dur)
-	simple_shot(pos,dir.rotated(deg_to_rad(-6)),dur)
+	simple_shot(pos,dir.rotated(deg_to_rad(degree)),dur)
+	simple_shot(pos,dir.rotated(deg_to_rad(degree*-1)),dur)
 
 func circle_shot(pos:= Vector2(0, 0),dir:= Vector2(0, 0),func_to_use="simple_shot"):
 	var shot_directions

@@ -46,3 +46,5 @@ enum type {
 	boot,
 	arm
 }
+
+@export var stat_boost_drop: Array[Stat_Boost] =[]

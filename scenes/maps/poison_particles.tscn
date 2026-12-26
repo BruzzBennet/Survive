@@ -7,3 +7,6 @@ emission_rect_extents = Vector2(16, 16)
 gravity = Vector2(0, -64)
 scale_amount_max = 2.0
 color = Color(0.5882353, 0.13725491, 0.8392157, 1)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=851107526]
+rect = Rect2(-16, -16, 32, 32)

@@ -11,6 +11,9 @@
 [ext_resource type="AudioStream" uid="uid://cwy0bt2iirh15" path="res://assets/audio/bomb_throw.wav" id="8_nop8l"]
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="9_80w1i"]
 [ext_resource type="Resource" uid="uid://dxl5488wkoglb" path="res://resources/stat_boosts/bombry.tres" id="11_r612a"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="12_s61rv"]
+[ext_resource type="Resource" uid="uid://djcigdkff1h2j" path="res://resources/stat_boosts/power.tres" id="13_cxhgs"]
+[ext_resource type="Resource" uid="uid://yjq0er43561r" path="res://resources/stat_boosts/speed.tres" id="14_da83c"]
 
 [resource]
 script = ExtResource("9_80w1i")
@@ -28,4 +31,5 @@ special_attack_sfx = ExtResource("8_nop8l")
 shot_type = 4
 stat_boost = ExtResource("11_r612a")
 effect_added = ExtResource("5_dau66")
+stat_boost_drop = Array[ExtResource("12_s61rv")]([ExtResource("13_cxhgs"), ExtResource("14_da83c")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

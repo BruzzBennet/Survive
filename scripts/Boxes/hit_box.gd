@@ -2,7 +2,7 @@ extends Area2D
 class_name HitBox_Component
 
 @export var attack: Attack
-var fx = preload("res://scenes/hurtParticles.tscn")
+var fx = GLOBAL.hurt_fx
 
 func _on_area_entered(body):
 	if body is HurtBox_Component: 

@@ -21,10 +21,7 @@ func _ready() -> void:
 	screen_size = get_viewport_rect().size
 
 func _physics_process(_delta):
-	this_enemy.position = this_enemy.position.clamp(
-		Vector2(margin, 40), 
-		Vector2(screen_size.x - margin, screen_size.y - margin)
-		)
+	this_enemy.position = this_enemy.position.clamp(GLOBAL.get_movement_limits()[0], GLOBAL.get_movement_limits()[1])
 	idle_time += _delta
 	if idle_time >= time_to_change_dir:
 		var new_position=get_new_position(-6)

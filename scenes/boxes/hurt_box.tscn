@@ -8,6 +8,9 @@ script = ExtResource("1_6dlxb")
 [node name="HurtTimer" type="Timer" parent="." unique_id=806168607]
 one_shot = true
 
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=311057717]
+rect = Rect2(-16, -16, 32, 32)
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

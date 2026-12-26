@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_27d47"]
 [ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="9_m3a6j"]
 [ext_resource type="Resource" uid="uid://buty32ef34ml7" path="res://resources/stat_boosts/icie.tres" id="10_mvh47"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="12_famnr"]
+[ext_resource type="Resource" uid="uid://purbefsxd26m" path="res://resources/stat_boosts/ammo.tres" id="13_pje5w"]
+[ext_resource type="Resource" uid="uid://b04dvfjetn4fs" path="res://resources/stat_boosts/defense.tres" id="14_pje5w"]
 
 [resource]
 script = ExtResource("8_27d47")
@@ -24,4 +27,5 @@ boot_sprite = ExtResource("3_cytpf")
 bullet_scene = ExtResource("4_mvh47")
 shot_type = 4
 stat_boost = ExtResource("10_mvh47")
+stat_boost_drop = Array[ExtResource("12_famnr")]([ExtResource("13_pje5w"), ExtResource("14_pje5w")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

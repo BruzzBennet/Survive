@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lf047xqkkyea"]
 
 [ext_resource type="Script" uid="uid://dan8rxx63nj3x" path="res://scripts/World/world.gd" id="1_vd2d6"]
-[ext_resource type="Resource" uid="uid://c74udh774kyuw" path="res://resources/levels/level_rng.tres" id="2_xsg11"]
+[ext_resource type="Resource" uid="uid://cu7aw7ploddxe" path="res://resources/levels/big_level.tres" id="2_kibpw"]
 [ext_resource type="PackedScene" uid="uid://c8slwdh6xqobl" path="res://scenes/pause_menu.tscn" id="3_nxeuq"]
 [ext_resource type="PackedScene" uid="uid://co62ljw3i7u4j" path="res://scenes/TransitionAnimation.tscn" id="4_70nxa"]
 [ext_resource type="PackedScene" uid="uid://c6i85j2k3ovco" path="res://scenes/worlds/ScoreUI.tscn" id="6_vd2d6"]
@@ -14,7 +14,7 @@ glow_intensity = 0.35
 
 [node name="World" type="Node2D" unique_id=1779477526]
 script = ExtResource("1_vd2d6")
-this_level = ExtResource("2_xsg11")
+this_level = ExtResource("2_kibpw")
 
 [node name="DeathTimer" type="Timer" parent="." unique_id=1937362618]
 unique_name_in_owner = true

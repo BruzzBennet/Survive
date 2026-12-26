@@ -44,7 +44,7 @@ func _on_area_entered(body):
 	if body is HurtBox_Component and body.get_parent() is not Player_Unit:
 		hit_enemy.emit()
 		if body.get_parent().is_in_group("enemies"):
-			enemies_pierced+=1
+			# enemies_pierced+=1
 			if bounce:
 				var enemy = body.get_parent()
 				direction = (global_position - enemy.global_position).normalized()
@@ -72,7 +72,7 @@ func _physics_process(delta):
 		move_and_slide()
 	reach_check=speed*time_on_field
 	if get_slide_collision_count()>0 and !bounce \
-	or enemies_pierced>=max_enemies_pierced \
+	# or enemies_pierced>=max_enemies_pierced \
 	or reach<=reach_check:
 		limit_reached.emit()
 		queue_free()

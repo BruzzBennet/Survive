@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://dv3yq4k8v8kyj" path="res://resources/characters/MR/palettes/green.tres" id="10_k46xy"]
 [ext_resource type="PackedScene" uid="uid://2e7a6m6g18hl" path="res://scenes/bullet.tscn" id="11_26nik"]
 [ext_resource type="PackedScene" uid="uid://cw6cd3flyltnt" path="res://scenes/boxes/damage_from_poision_tile.tscn" id="13_oig8y"]
+[ext_resource type="Script" uid="uid://bbbggfelko0qy" path="res://scripts/Player/camera_limiter.gd" id="16_1dt31"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jptdl"]
 size = Vector2(12.5, 10)
@@ -3048,7 +3049,7 @@ tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/17/type = "value"
 tracks/17/imported = false
@@ -3061,6 +3062,42 @@ tracks/17/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Skeleton/Scarf_Back:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Skeleton/Scarf_Back:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Skeleton/Scarf_Back:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, -10)]
 }
 
 [sub_resource type="Animation" id="Animation_v4ybk"]
@@ -4212,7 +4249,7 @@ tracks/18/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/19/type = "value"
 tracks/19/imported = false
@@ -4225,6 +4262,42 @@ tracks/19/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Skeleton/Scarf_Back:rotation")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Skeleton/Scarf_Back:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Skeleton/Scarf_Back:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, -10)]
 }
 
 [sub_resource type="Animation" id="Animation_ithex"]
@@ -4872,6 +4945,7 @@ debug_color = Color(0, 1, 0, 0.42000002)
 [node name="HitBox" parent="." unique_id=80339694 instance=ExtResource("2_jptdl")]
 process_mode = 4
 position = Vector2(6, 10)
+rotation = 1.5707964
 collision_layer = 8
 collision_mask = 6
 attack = SubResource("Resource_1dt31")
@@ -4897,7 +4971,7 @@ frame = 1
 visible = false
 position = Vector2(-9.5, -1)
 scale = Vector2(-1, 1)
-frame_progress = 0.4744369
+frame_progress = 0.97472066
 
 [node name="Head_Back" type="Sprite2D" parent="Skeleton" unique_id=481349412]
 position = Vector2(-0.5, -5)
@@ -4953,3 +5027,4 @@ shape = SubResource("RectangleShape2D_jptdl")
 libraries/ = SubResource("AnimationLibrary_1ncwp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=862107994]
+script = ExtResource("16_1dt31")

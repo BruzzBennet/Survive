@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Player_Unit
 
-var explosion_fx = preload("res://scenes/hurtParticles.tscn")
+var explosion_fx = GLOBAL.died_fx
 var dash_scene = preload("res://scenes/dashparticles.tscn")
 var max_speed = GLOBAL.max_speed
 var accel: float = 50
@@ -58,13 +58,15 @@ func equip(this_suit:Equipment=suit,this_weapon:Equipment=weapon,update:=true):
 	weapon=this_weapon
 	equip_suit(this_suit)
 	equip_weapon(this_weapon)
-	$BulletManager.setup(this_weapon,this_suit,weapon_type,melee_shot_pattern,shot_pattern)
 	if update:
 		stats_setup(this_suit,this_weapon)
+	else:
+		$BulletManager.setup(GLOBAL.weapon,GLOBAL.suit,weapon_type,melee_shot_pattern,shot_pattern)
 
 func stats_setup(_this_suit:Equipment=suit,_this_weapon:Equipment=weapon):
-	# var this_suit_boost=GLOBAL.suit.stat_boost
-	# var this_weapon_boost=GLOBAL.weapon.stat_boost
+	$BulletManager.setup(GLOBAL.weapon,GLOBAL.suit,weapon_type,melee_shot_pattern,shot_pattern)
+	suit_boost=GLOBAL.suit.stat_boost
+	weapon_boost=GLOBAL.weapon.stat_boost
 
 	# if this_suit_boost!=suit_boost:
 	# 	print("suit boost!")
@@ -79,8 +81,8 @@ func stats_setup(_this_suit:Equipment=suit,_this_weapon:Equipment=weapon):
 	var base=GLOBAL.base_suit.stat_boost
 	var new_speed=(suit_boost.bullet_speed_boost+weapon_boost.bullet_speed_boost+base.bullet_speed_boost)
 	# var new_speed=(base.bullet_speed_boost)
-	if weapon_is == type.boot:
-		new_speed+=1
+	# if weapon_is == type.boot:
+	# 	new_speed+=1
 	max_speed=GLOBAL.max_speed + ((GLOBAL.max_speed * 0.1) * new_speed)
 	$HurtBox.defense = GLOBAL.defense + suit_boost.defense_boost+weapon_boost.defense_boost+base.defense_boost
 	# $HurtBox.defense=GLOBAL.defense + base.defense_boost
@@ -294,7 +296,7 @@ func Long_Range_Attack():
 		can_shoot = false
 
 func player_movement(delta):
-	position = position.clamp(Vector2(margin, 40), Vector2(screen_size.x - margin, screen_size.y - margin))
+	position = position.clamp(GLOBAL.get_movement_limits()[0], GLOBAL.get_movement_limits()[1])
 	var direction
 	var val
 	if GLOBAL.weapon==GLOBAL.base_weapon:

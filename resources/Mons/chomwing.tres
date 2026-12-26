@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="10_t4jv4"]
 [ext_resource type="AudioStream" uid="uid://b5vijeuq114j3" path="res://assets/audio/slashshot.mp3" id="11_c7bmj"]
 [ext_resource type="Resource" uid="uid://cwprr5jrxrixv" path="res://resources/stat_boosts/chomwing.tres" id="12_iq5l0"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="13_5s231"]
+[ext_resource type="Resource" uid="uid://2u50383ttqj" path="res://resources/stat_boosts/reach.tres" id="14_4nh4j"]
+[ext_resource type="Resource" uid="uid://yjq0er43561r" path="res://resources/stat_boosts/speed.tres" id="15_kbdcv"]
 
 [resource]
 script = ExtResource("10_t4jv4")
@@ -26,4 +29,5 @@ equipment_description = "Bullets fly through walls"
 bullet_scene = ExtResource("4_5s231")
 stat_boost = ExtResource("12_iq5l0")
 effect_added = ExtResource("5_4nh4j")
+stat_boost_drop = Array[ExtResource("13_5s231")]([ExtResource("14_4nh4j"), ExtResource("15_kbdcv")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

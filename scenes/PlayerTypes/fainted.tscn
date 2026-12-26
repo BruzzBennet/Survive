@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cuop73cis0wif"]
+
+[ext_resource type="Script" uid="uid://brw2cle67lnjd" path="res://scripts/Player/fainted.gd" id="1_d7uhb"]
+[ext_resource type="Texture2D" uid="uid://cdvna1lu7nk8l" path="res://assets/MR/BodyParts/Helmets/Helmet_Sergyo.png" id="2_d7uhb"]
+[ext_resource type="Shader" uid="uid://qxcmc8e7feku" path="res://shaders/palette_swap.gdshader" id="3_3ubwb"]
+[ext_resource type="Texture2D" uid="uid://de7uv4o2xx5dg" path="res://scenes/palette_red.png" id="4_c8nsv"]
+[ext_resource type="Texture2D" uid="uid://cv1rb4fvsbthb" path="res://assets/MR/fainted.png" id="5_ahjio"]
+[ext_resource type="Script" uid="uid://bj0e5pun6w7gk" path="res://scripts/Player/shading.gd" id="6_f7c4c"]
+[ext_resource type="Resource" uid="uid://c5plftuvha1cv" path="res://resources/characters/palettes/MR.tres" id="7_th8lo"]
+[ext_resource type="Script" uid="uid://bbbggfelko0qy" path="res://scripts/Player/camera_limiter.gd" id="8_nicoe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4twif"]
+shader = ExtResource("3_3ubwb")
+shader_parameter/palette_from = ExtResource("4_c8nsv")
+shader_parameter/palette_size = 8
+shader_parameter/tolerance = 0.01
+
+[node name="Fainted" type="Node2D" unique_id=73540262]
+position = Vector2(66, 20)
+script = ExtResource("1_d7uhb")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=999341794]
+position = Vector2(-8, 4)
+rotation = -1.5707964
+texture = ExtResource("2_d7uhb")
+hframes = 4
+frame = 3
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1084936328]
+material = SubResource("ShaderMaterial_4twif")
+texture = ExtResource("5_ahjio")
+script = ExtResource("6_f7c4c")
+color = ExtResource("7_th8lo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=387606068]
+script = ExtResource("8_nicoe")

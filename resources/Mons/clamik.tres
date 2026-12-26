@@ -10,6 +10,9 @@
 [ext_resource type="AudioStream" uid="uid://c8auegmv7t80r" path="res://assets/audio/nullpunch.wav" id="7_r47qc"]
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_tv5k6"]
 [ext_resource type="Resource" uid="uid://c4kk3ahf2ejsa" path="res://resources/stat_boosts/clamik.tres" id="9_4f0dr"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="11_vfmci"]
+[ext_resource type="Resource" uid="uid://b04dvfjetn4fs" path="res://resources/stat_boosts/defense.tres" id="12_w2b41"]
+[ext_resource type="Resource" uid="uid://purbefsxd26m" path="res://resources/stat_boosts/ammo.tres" id="13_r47qc"]
 
 [resource]
 script = ExtResource("8_tv5k6")
@@ -24,4 +27,5 @@ bullet_scene = ExtResource("3_cbbpt")
 normal_attack_sfx = ExtResource("7_r47qc")
 special_attack_sfx = ExtResource("7_r47qc")
 stat_boost = ExtResource("9_4f0dr")
+stat_boost_drop = Array[ExtResource("11_vfmci")]([ExtResource("12_w2b41"), ExtResource("13_r47qc")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

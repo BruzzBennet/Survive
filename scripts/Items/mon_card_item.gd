@@ -65,7 +65,7 @@ func stat_shwocase(equipment:Stat_Boost):
 			boost_name=buff_name("Ammo ","AMO ")
 			get_stat_desc(boost_name,equipment.stamina_boost,"arm")
 		if equipment.bullet_power_boost!=0 or item_type=="blade":
-			boost_name=buff_name("Bullet Pierce ","PRC ")
+			boost_name=buff_name("Bullet Size ","SYZ ")
 			get_stat_desc(boost_name,equipment.bullet_power_boost,"blade")
 		if equipment.bullet_reach_boost!=0 or item_type=="gun":
 			boost_name=buff_name("Bullet Reach ","RCH ")
@@ -141,8 +141,10 @@ func assign_type(this_one_item: Equipment):
 
 func get_type(this_item:Equipment):
 	var equipment_available=[]
+	var has_suit:=false
 	if this_item.helmet:
 		equipment_available.append("suit")
+		has_suit=true
 	if this_item.blade_sprite:
 		equipment_available.append("blade")
 	if this_item.gun_sprite:
@@ -153,6 +155,8 @@ func get_type(this_item:Equipment):
 		equipment_available.append("arm")
 
 	if equipment_available.size() > 0:
+		if has_suit and randi_range(0,3)==0:
+			return "suit"
 		return equipment_available.pick_random()
 	else:
 		return "none"

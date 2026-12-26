@@ -18,7 +18,7 @@ var chase = preload("res://scenes/enemies/chase.tscn")
 var follow:=true
 
 func _ready() -> void:
-	if follow:
+	if follow and get_parent().get_node_or_null("Chase") == null:
 		get_parent().call_deferred("add_child", chase.instantiate())
 	animated_sprite_2d = get_parent().get_node_or_null("AnimationPlayer")
 	if diagonal:
@@ -46,7 +46,7 @@ func _physics_process(_delta):
 	# 	move()
 	move()
 	check_margins()
-	this_enemy.position = this_enemy.position.clamp(Vector2(margin, 40), Vector2(screen_size.x - margin, screen_size.y - margin))
+	this_enemy.position = this_enemy.position.clamp(GLOBAL.get_movement_limits()[0], GLOBAL.get_movement_limits()[1])
 	if !chasing:
 		idle_time += _delta
 		if idle_time >= time_to_change_dir:
@@ -108,22 +108,23 @@ func check_margins():
 			change_direction_after_wall()
 
 func change_direction_after_wall():
-	if diagonal:
-		last_direction.x *= -1
-		last_direction.y *= -1
+	if get_parent().get_node_or_null("Chase") == null:
+		if diagonal:
+			last_direction.x *= -1
+			last_direction.y *= -1
 
-	else:
-
-		if last_direction.x != 0:
-			last_direction = choose([
-				Vector2.UP,
-				Vector2.DOWN
-			])
 		else:
-			last_direction = choose([
-				Vector2.LEFT,
-				Vector2.RIGHT
-			])
+
+			if last_direction.x != 0:
+				last_direction = choose([
+					Vector2.UP,
+					Vector2.DOWN
+				])
+			else:
+				last_direction = choose([
+					Vector2.LEFT,
+					Vector2.RIGHT
+				])
 
 func play_animation(dir: Vector2) -> void:
 	var anim_name := "0"

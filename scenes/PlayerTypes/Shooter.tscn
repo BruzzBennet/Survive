@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cw6cd3flyltnt" path="res://scenes/boxes/damage_from_poision_tile.tscn" id="12_vllqc"]
 [ext_resource type="PackedScene" uid="uid://cglw5ss388y7r" path="res://scenes/boxes/hitbox.tscn" id="13_cxmm0"]
 [ext_resource type="Resource" uid="uid://c52eksclkoven" path="res://resources/characters/MR/Attacks/2damage1knockback.tres" id="14_vllqc"]
+[ext_resource type="Script" uid="uid://bbbggfelko0qy" path="res://scripts/Player/camera_limiter.gd" id="16_boual"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_go3n0"]
 shader = ExtResource("5_vllqc")
@@ -2719,7 +2720,43 @@ tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Skeleton/Scarf_Back:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.5, -10)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Skeleton/Scarf_Back:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Skeleton/Scarf_Back:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_cxmm0"]
@@ -3727,7 +3764,43 @@ tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Skeleton/Scarf_Back:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, -9)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Skeleton/Scarf_Back:rotation")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Skeleton/Scarf_Back:scale")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_fllhf"]
@@ -4267,14 +4340,14 @@ frame = 2
 
 [node name="Scarf_Back" parent="Skeleton" unique_id=205221100 instance=ExtResource("4_vllqc")]
 position = Vector2(9.5, -1)
-frame_progress = 0.15825328
+rotation = -1.5707964
+frame_progress = 0.78027946
 
 [node name="Head_Back" type="Sprite2D" parent="Skeleton" unique_id=1494749519]
 visible = false
 position = Vector2(0.5, -4)
 texture = ExtResource("4_cxmm0")
 hframes = 4
-frame = 2
 
 [node name="Sprite" type="Sprite2D" parent="Skeleton" unique_id=237782570]
 material = SubResource("ShaderMaterial_go3n0")
@@ -4291,13 +4364,14 @@ visible = false
 position = Vector2(0.5, -5)
 texture = ExtResource("4_cxmm0")
 hframes = 4
-frame = 2
+frame = 1
 
 [node name="Weapon_Front" type="Sprite2D" parent="Skeleton" unique_id=1138429761]
 position = Vector2(-0.5, 4)
 rotation = -1.5707964
 texture = ExtResource("3_knag2")
 hframes = 7
+frame = 1
 
 [node name="Scarf_Front" parent="Skeleton" unique_id=1590742280 instance=ExtResource("4_vllqc")]
 visible = false
@@ -4354,8 +4428,9 @@ collision_mask = 6
 attack = ExtResource("14_vllqc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1088671527]
-position = Vector2(-19, -4)
+position = Vector2(-9, 9)
 shape = SubResource("CircleShape2D_boual")
 debug_color = Color(1, 0, 0, 0.42000002)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=295575725]
+script = ExtResource("16_boual")

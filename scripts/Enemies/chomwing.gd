@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var in_battlefield = get_tree().current_scene.get_node_or_null("RNG_Map")	
+@onready var in_battlefield = get_tree().current_scene.get_node_or_null("Level_Map")	
 
 func _ready():
     if !in_battlefield:

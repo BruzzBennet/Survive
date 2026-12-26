@@ -10,5 +10,8 @@ script = ExtResource("1_fhmj7")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1060167222]
 volume_db = -5.0
 
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=606000131]
+rect = Rect2(-16, -16, 32, 32)
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

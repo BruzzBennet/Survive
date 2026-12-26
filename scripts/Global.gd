@@ -1,12 +1,15 @@
 extends Node
 
+var map_h_size:=9
+var map_v_size:=7
 var specific_card:=true
 var starting_level="res://scenes/worlds/start_world.tscn"
 
 var base_weapon=preload("res://resources/Mons/sergyo.tres")
 var base_suit=base_weapon
+var base_stats=base_suit.stat_boost.duplicate()
 var base_health:=100
-var base_enemy_amount: = 3
+var base_enemy_amount: = 9
 var base_ammo: = 0.65
 var base_defense:=14.0
 # var mon_max_level:=7
@@ -68,9 +71,9 @@ func show_stats_of(equipment:Equipment):
 		return Stat_Boost.new()
 	return equipment.stat_boost
 
-func add_card(card:Equipment):
+func add_card(this_card:Equipment):
 	if deck.size() < deck_size:
-		deck.append(card)
+		deck.append(this_card)
 		SCORE.save_deck()
 
 func remove_dropped_cards():
@@ -86,6 +89,8 @@ func restart():
 	player_type=base_player_type
 	weapon = base_weapon
 	suit= base_suit
+	suit.stat_boost=base_stats
+	weapon.stat_boost=base_stats
 	starting_enemy_amount= base_enemy_amount
 	increase_dificulty = 0.0
 	max_speed = 200
@@ -145,3 +150,17 @@ var human=[
 	preload("res://resources/humans/Lya.tres"),
 	preload("res://resources/humans/Tati.tres")
 ]
+
+func get_movement_limits():
+	var margin=12
+	var limit_right = 640
+	var limit_bottom = 320
+	if get_tree().current_scene.scene_file_path == "res://scenes/worlds/rng_world.tscn":
+		limit_right = GLOBAL.map_h_size * 128 
+		limit_bottom = GLOBAL.map_v_size * 128
+	return [Vector2(margin, margin), Vector2(limit_right - margin, limit_bottom - margin)]
+	
+var died_fx:= preload("res://scenes/DiedExplosion.tscn")
+var hurt_fx:= preload("res://scenes/hurtParticles.tscn")
+var card:=preload("res://scenes/items/Mon_card_item.tscn")
+var stat_boost:=preload("res://scenes/items/boost_item.tscn")

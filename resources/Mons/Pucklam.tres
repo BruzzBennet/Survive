@@ -11,6 +11,8 @@
 [ext_resource type="AudioStream" uid="uid://c8auegmv7t80r" path="res://assets/audio/nullpunch.wav" id="7_vjo46"]
 [ext_resource type="Script" uid="uid://d4dsworwk7sp" path="res://scripts/Components/Weapons/Equipment.gd" id="8_swxhu"]
 [ext_resource type="Resource" uid="uid://b31ym7ihwondr" path="res://resources/stat_boosts/pucklam.tres" id="9_dan8i"]
+[ext_resource type="Script" uid="uid://84qpp678qnu4" path="res://scripts/Components/stat_boost.gd" id="12_03oso"]
+[ext_resource type="Resource" uid="uid://yjq0er43561r" path="res://resources/stat_boosts/speed.tres" id="13_64dtm"]
 
 [resource]
 script = ExtResource("8_swxhu")
@@ -27,4 +29,5 @@ normal_attack_sfx = ExtResource("7_vjo46")
 special_attack_sfx = ExtResource("7_vjo46")
 stat_boost = ExtResource("9_dan8i")
 effect_added = ExtResource("4_ci7f2")
+stat_boost_drop = Array[ExtResource("12_03oso")]([ExtResource("13_64dtm")])
 metadata/_custom_type_script = "uid://d4dsworwk7sp"

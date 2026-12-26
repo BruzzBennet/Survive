@@ -10,10 +10,14 @@ var enemies = []
 var mimin=GLOBAL.mimin
 var items=GLOBAL.items
 var zoo=GLOBAL.zoo
+var map="Level_Map"
+var margin=12
+var limit_right = 640
+var limit_bottom = 320
 
 func _ready():
-	if get_tree().current_scene.get_node_or_null("RNG_Map"):
-		rng_map=get_tree().current_scene.get_node("RNG_Map")
+	if get_tree().current_scene.get_node_or_null(map):
+		rng_map=get_tree().current_scene.get_node(map)
 		enemies = rng_map.enemies
 
 func get_enemies_by_level(lvl:int):
@@ -22,8 +26,11 @@ func get_enemies_by_level(lvl:int):
 	return enemy
 
 func spawn_enemy(lvl:int) -> void:
-	var enemy=get_enemies_by_level(lvl).instantiate()
-	
+	var enemy
+	if randi_range(0,2) == 0:
+		enemy=zoo[randi_range(0, zoo.size() - 1)].instantiate()
+	else:
+		enemy=get_enemies_by_level(lvl).instantiate()
 	get_tree().current_scene.add_child(enemy)
 	enemy.global_position = global_position
 	enemies.append(enemy)
@@ -31,9 +38,9 @@ func spawn_enemy(lvl:int) -> void:
 	var hitbox = enemy.get_node("HurtBox")
 	hitbox.died.connect(enemy_died.bind(enemy))
 
-func enemy_died(enemy):
-	enemies.erase(enemy)
-	if enemies.is_empty():
+func enemy_died(_enemy):
+	# enemies.erase(enemy)
+	# if enemies.is_empty():
 		rng_map.call_deferred("next_level")
 
 func spawn_player():
@@ -48,6 +55,7 @@ func spawn_player():
 	
 	player.global_position = global_position
 	player.equip(GLOBAL.suit,GLOBAL.weapon)
+	player.get_node("Camera2D").camera_check()
 	GLOBAL.remove_dropped_cards()
 
 
